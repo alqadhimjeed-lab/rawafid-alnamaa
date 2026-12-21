@@ -53,15 +53,15 @@ window.SITE = {
     {
       id: "rehab", name: "شقق وملاحق 4 غرف — إفراغ فوري — الرحاب", type: "شقق", city: "جدة", district: "حي الرحاب", status: "جاهز للسكن", models: true,
       image: "../../assets/p-rehab.jpg",
-      g: "../../assets/rehab/", gn: 5,
+      g: "../../assets/rehab-real/", gn: 8, g2: "../../assets/rehab/", gn2: 5,
       features: ["إفراغ فوري", "كل الوحدات 4 غرف", "مجلس + صالة معيشة + صالة طعام", "غرفة سائق وغرفة خادمة", "مطبخ مفتوح", "سمارت هوم", "أسقف مرتفعة ونوافذ واسعة", "واجهات عصرية وتشطيبات فاخرة", "دش مطري وكرسي حمام معلّق", "غاز مركزي", "خزان مستقل علوي وسفلي", "تأسيس شاحن سيارات كهربائية", "أبواب خشب طبيعي", "بلكونات"],
       hlTitle: "📍 دقائق من", highlights: ["شارع الأربعين", "جامعة جدة (فرع الطالبات)", "جامع", "حديقة", "مركز صحي", "مراكز تجارية", "نادي رياضي"],
       payment: "🛡 الضمانات: 25 سنة على القواطع والأفياش · 15 سنة على الهيكل الإنشائي · 5 سنوات على السباكة والكهرباء · سنة اتحاد ملاك",
       units: [
-        {"t": "شقة أمامية على شارعين", "a": 160, "r": 4, "f": "زاوية", "p": 750000, "pl": "../../assets/rehab/plan-01.jpg"},
-        {"t": "شقة أمامية", "a": 161, "r": 4, "f": "أمامية", "p": 725000, "pl": "../../assets/rehab/plan-02.jpg"},
-        {"t": "شقة أمامية", "a": 167, "r": 4, "f": "أمامية", "p": 725000, "pl": "../../assets/rehab/plan-03.jpg"},
-        {"t": "شقة أمامية", "a": 142, "r": 4, "f": "أمامية", "p": 700000, "pl": "../../assets/rehab/plan-04.jpg"},
+        {"t": "شقة أمامية على شارعين", "a": 160, "r": 4, "f": "زاوية", "p": 750000, "g": "../../assets/rehab-real/", "gn": 8, "gl": "صور حقيقية لشقة أمامية", "pl": "../../assets/rehab/plan-01.jpg"},
+        {"t": "شقة أمامية", "a": 161, "r": 4, "f": "أمامية", "p": 725000, "g": "../../assets/rehab-real/", "gn": 8, "gl": "صور حقيقية لشقة أمامية", "pl": "../../assets/rehab/plan-02.jpg"},
+        {"t": "شقة أمامية", "a": 167, "r": 4, "f": "أمامية", "p": 725000, "g": "../../assets/rehab-real/", "gn": 8, "gl": "صور حقيقية لشقة أمامية", "pl": "../../assets/rehab/plan-03.jpg"},
+        {"t": "شقة أمامية", "a": 142, "r": 4, "f": "أمامية", "p": 700000, "g": "../../assets/rehab-real/", "gn": 8, "gl": "صور حقيقية لشقة أمامية", "pl": "../../assets/rehab/plan-04.jpg"},
         {"t": "شقة داخلية", "a": 142, "r": 4, "f": "داخلية", "p": 660000, "pl": "../../assets/rehab/plan-05.jpg"},
         {"t": "ملحق على شارعين", "a": 186, "r": 4, "f": "زاوية", "p": 1190000, "pl": "../../assets/rehab/plan-06.jpg", "note": "+ سطح خاص 103 م²"},
         {"t": "ملحق أمامي", "a": 186, "r": 4, "f": "أمامي", "p": 1140000, "pl": "../../assets/rehab/plan-07.jpg", "note": "+ سطح خاص 105 م²"},
@@ -818,7 +818,7 @@ window.SITE = {
   window.openModal = function (p) {
     if (!p) return;
     $("#mImgWrap").innerHTML = imgHtml(p);
-    $("#mGal").innerHTML = p.g ? galList(p).map(function (src, j) { return '<button type="button" data-pg="' + (j + 1) + '" aria-label="صور المشروع"><img loading="lazy" src="' + p.g + 't' + pad(j + 1) + '.jpg" alt="">' + (j === 0 ? '<span class="lbl">📷 ' + (p.gn === 2 ? 'صورتين' : p.gn + ' صور') + '</span>' : '') + '</button>'; }).join("") : "";
+    $("#mGal").innerHTML = p.g ? galList(p).map(function (src, j) { return '<button type="button" data-pg="' + (j + 1) + '" aria-label="صور المشروع"><img loading="lazy" src="' + thumbOf(src) + '" alt="">' + (j === 0 ? '<span class="lbl">📷 ' + (p.gl || ((p.gn + (p.gn2 || 0)) === 2 ? 'صورتين' : (p.gn + (p.gn2 || 0)) + ((p.gn + (p.gn2 || 0)) > 10 ? ' صورة' : ' صور'))) + '</span>' : '') + '</button>'; }).join("") : "";
     $$("#mGal [data-pg]").forEach(function (b) {
       b.onclick = function () { openLb(galList(p), +b.dataset.pg); track("ViewContent", { contents: [{ content_id: p.id + "-gallery", content_type: "product", content_name: p.name }], content_type: "product", value: p.min || 0, currency: "SAR" }); };
     });
@@ -834,7 +834,7 @@ window.SITE = {
       return '<div class="unit">' +
         '<div class="u-info"><b>' + labelHtml + '</b>' +
           '<span>' + esc(specs.join(" · ")) + '</span>' +
-          (u.note || u.last || u.g ? '<span class="u-tags">' + (u.g ? '<i>📷 ' + u.gn + ' صورة</i>' : '') + (u.note ? '<i>' + esc(u.note) + '</i>' : '') + (u.last ? '<i class="hot">آخر وحدة</i>' : '') + '</span>' : '') +
+          (u.note || u.last || u.g ? '<span class="u-tags">' + (u.g ? '<i>📷 ' + (u.gl || u.gn + ' صورة') + '</i>' : '') + (u.note ? '<i>' + esc(u.note) + '</i>' : '') + (u.last ? '<i class="hot">آخر وحدة</i>' : '') + '</span>' : '') +
           (u.pl ? '<button type="button" class="u-plan" data-plan="' + i + '">📐 شوف المخطط</button>' : '') +
           (u.g ? '<div class="u-gal">' + [1, 2, 3, 4].filter(function (k) { return k <= u.gn; }).map(function (k) { return '<button type="button" data-gal="' + i + '" data-k="' + k + '" aria-label="عرض الصور"><img loading="lazy" src="' + u.g + 't' + pad(k) + '.jpg" alt="">' + (k === 4 && u.gn > 4 ? '<span class="more" dir="ltr">+' + (u.gn - 4) + '</span>' : '') + '</button>'; }).join("") + '</div>' : '') +
         '</div>' +
@@ -883,7 +883,8 @@ window.SITE = {
   };
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   var lbL = null, lbK = 1, lbX = null;
-  function galList(u) { var a = []; for (var k = 1; k <= u.gn; k++) a.push(u.g + pad(k) + ".jpg"); return a; }
+  function galList(u) { var a = []; for (var k = 1; k <= u.gn; k++) a.push(u.g + pad(k) + ".jpg"); if (u.g2) for (k = 1; k <= u.gn2; k++) a.push(u.g2 + pad(k) + ".jpg"); return a; }
+  function thumbOf(src) { return src.replace(/(\d\d)\.jpg$/, "t$1.jpg"); }
   function lbShow() {
     $("#lbImg").src = lbL[lbK - 1]; var many = lbL.length > 1;
     $("#lbCount").textContent = many ? lbK + " / " + lbL.length : "";
