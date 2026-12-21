@@ -85,17 +85,18 @@ window.SITE = {
     {
       id: "shati", name: "شقق فاخرة بمرافق فندقية — الشاطئ", type: "شقق", city: "جدة", district: "حي الشاطئ", status: "تحت الإنشاء", models: true, avail: 105,
       image: "assets/p-shati.jpg",
+      g: "assets/shati/", gn: 8,
       features: ["15 طابق · 224 شقة", "مسبح داخلي", "نادي رياضي", "سبا", "سينما", "نادي أطفال ومنطقة ألعاب", "مركز أعمال", "قاعة متعددة الاستخدامات", "حديقة", "مصلى", "265 موقف سيارة", "محلات تجارية"],
       hlTitle: "📍 دقائق من", highlights: ["طريق الملك عبدالعزيز — دقيقة", "ممشى الكورنيش — دقيقة", "كورنيش جدة — دقيقتين", "ريد سي مول — 5 دقائق", "سيتي ووك — 7 دقائق", "جدة بروميناد — 10 دقائق", "نادي جدة لليخوت — 13 دقيقة", "حلبة الفورمولا — 13 دقيقة"],
       payment: "💳 كاش أو تقسيط على 7 دفعات (20% · 15% · 15% · 20% · 15% · 10% · 5%). الأسعار المعروضة للدفع كاش وتزيد حسب الطابق، وسعر التقسيط أعلى بحوالي 15%",
       units: [
-        {"t": "شقة غرفة نوم", "a": 70, "r": 1, "f": "شرقية / غربية", "p": 770000, "pmax": 950000, "note": "33 وحدة متاحة"},
-        {"t": "شقة غرفتين", "a": 100, "r": 2, "f": "جنوبية · لاند سكيب", "p": 900000, "pmax": 1080000, "note": "13 وحدة متاحة"},
-        {"t": "شقة غرفتين", "a": 110, "r": 2, "f": "شمالية · لاند سكيب", "p": 1100000, "pmax": 1370000, "note": "11 وحدة متاحة"},
-        {"t": "شقة غرفتين", "a": 110, "r": 2, "f": "جنوبية شرقية / غربية", "p": 1140000, "pmax": 1410000, "note": "9 وحدات متاحة"},
-        {"t": "شقة 3 غرف", "a": 130, "r": 3, "f": "شمالية / جنوبية · لاند سكيب", "p": 1300000, "pmax": 1610000, "note": "21 وحدة متاحة"},
-        {"t": "شقة 3 غرف + غرفة عاملة", "a": 150, "r": 3, "f": "لاند سكيب", "p": 1550000, "pmax": 1820000, "note": "9 وحدات متاحة"},
-        {"t": "شقة 4 غرف + مجلس + غرفة عاملة", "a": 200, "r": 4, "f": "جنوبية · لاند سكيب", "p": 2060000, "pmax": 2330000, "note": "9 وحدات متاحة"}
+        {"t": "شقة غرفة نوم", "a": 70, "r": 1, "f": "شرقية / غربية", "p": 770000, "pmax": 950000, "pl": "assets/shati/plan-a.jpg", "note": "33 وحدة متاحة"},
+        {"t": "شقة غرفتين", "a": 100, "r": 2, "f": "جنوبية · لاند سكيب", "p": 900000, "pmax": 1080000, "pl": "assets/shati/plan-g.jpg", "note": "13 وحدة متاحة"},
+        {"t": "شقة غرفتين", "a": 110, "r": 2, "f": "شمالية · لاند سكيب", "p": 1100000, "pmax": 1370000, "pl": "assets/shati/plan-b.jpg", "note": "11 وحدة متاحة"},
+        {"t": "شقة غرفتين", "a": 110, "r": 2, "f": "جنوبية شرقية / غربية", "p": 1140000, "pmax": 1410000, "pl": "assets/shati/plan-h.jpg", "note": "9 وحدات متاحة"},
+        {"t": "شقة 3 غرف", "a": 130, "r": 3, "f": "شمالية / جنوبية · لاند سكيب", "p": 1300000, "pmax": 1610000, "pl": "assets/shati/plan-c.jpg", "note": "21 وحدة متاحة"},
+        {"t": "شقة 3 غرف + غرفة عاملة", "a": 150, "r": 3, "f": "لاند سكيب", "p": 1550000, "pmax": 1820000, "pl": "assets/shati/plan-d.jpg", "note": "9 وحدات متاحة"},
+        {"t": "شقة 4 غرف + مجلس + غرفة عاملة", "a": 200, "r": 4, "f": "جنوبية · لاند سكيب", "p": 2060000, "pmax": 2330000, "pl": "assets/shati/plan-ef.jpg", "note": "9 وحدات متاحة"}
       ]
     },
     {
@@ -396,6 +397,10 @@ window.SITE = {
   .u-plan:hover{background:var(--soft)}
   .lb img{background:#fff}
   .u-gal button{position:relative;border:0;padding:0;border-radius:8px;overflow:hidden;width:58px;height:58px;cursor:pointer;background:var(--soft)}
+  .m-gal{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 0;scrollbar-width:thin}.m-gal:empty{display:none}
+  .m-gal button{flex:0 0 auto;position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;width:84px;height:64px;cursor:pointer;background:var(--soft)}
+  .m-gal img{width:100%;height:100%;object-fit:cover;display:block}
+  .m-gal .lbl{position:absolute;inset:auto 0 0 0;background:rgba(12,33,64,.65);color:#fff;font-size:.7rem;text-align:center;padding:2px 0}
   .u-gal img{width:100%;height:100%;object-fit:cover;display:block}
   .u-gal .more{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(12,33,64,.6);color:#fff;font-weight:700;font-size:.95rem}
   .lb{position:fixed;inset:0;z-index:80;background:rgba(5,12,24,.94);display:none;align-items:center;justify-content:center;touch-action:pan-y}
@@ -621,6 +626,7 @@ window.SITE = {
   <div class="modal-box">
     <button class="modal-close" aria-label="إغلاق" onclick="closeModal()">×</button>
     <div id="mImgWrap" class="m-img"></div>
+    <div id="mGal" class="m-gal"></div>
     <div class="modal-content">
       <a class="back-all" href="#projects">→ شوف كل مشاريعنا</a>
       <h3 id="mName"></h3>
@@ -786,6 +792,10 @@ window.SITE = {
   window.openModal = function (p) {
     if (!p) return;
     $("#mImgWrap").innerHTML = imgHtml(p);
+    $("#mGal").innerHTML = p.g ? galList(p).map(function (src, j) { return '<button type="button" data-pg="' + (j + 1) + '" aria-label="صور المشروع"><img loading="lazy" src="' + p.g + 't' + pad(j + 1) + '.jpg" alt="">' + (j === 0 ? '<span class="lbl">📷 ' + p.gn + ' صور</span>' : '') + '</button>'; }).join("") : "";
+    $$("#mGal [data-pg]").forEach(function (b) {
+      b.onclick = function () { openLb(galList(p), +b.dataset.pg); track("ViewContent", { contents: [{ content_id: p.id + "-gallery", content_type: "product", content_name: p.name }], content_type: "product", value: p.min || 0, currency: "SAR" }); };
+    });
     var U = p.units || [];
     $("#mUnitsWrap").style.display = U.length ? "" : "none";
     $("#mUnitsTitle").textContent = (p.models ? "النماذج المتاحة (" : "الوحدات المتاحة (") + U.length + ")";
