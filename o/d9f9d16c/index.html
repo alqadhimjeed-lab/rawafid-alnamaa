@@ -32,6 +32,15 @@
   .req span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-size:.85rem}
   h2{font-size:1.3rem;margin:34px 0 4px}
   .sub{color:var(--muted);font-size:.93rem;margin-bottom:16px}
+  .sum{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .sum table{width:100%;border-collapse:collapse;font-size:.92rem}
+  .sum th{background:var(--soft);color:var(--brand);font-weight:600;text-align:right;padding:9px 12px}
+  .sum td{padding:9px 12px;border-top:1px solid var(--line)}
+  .sum td:first-child,.sum th:first-child{text-align:center;width:36px;font-weight:700;color:var(--brand)}
+  .sum b{color:var(--brand)} .sum small{color:#c0392b;font-weight:600}
+  .sum tr.alt td{background:#fcfbf8}
+  .sum-n{font-size:.82rem;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
+  @media (max-width:560px){.sum table{font-size:.8rem}.sum th,.sum td{padding:7px 6px}.sum th:nth-child(3),.sum td:nth-child(3){display:none}}
   .opt{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:18px;box-shadow:0 10px 30px rgba(20,51,89,.07);break-inside:avoid;page-break-inside:avoid}
   .opt-top{display:grid;grid-template-columns:1fr 1.15fr}
   .opt-img{position:relative;min-height:230px;background:var(--soft)}
@@ -57,6 +66,16 @@
   .thumbs img{width:100%;height:100%;object-fit:cover}
   .thumbs .pl img{object-fit:contain}
   .thumbs .pl::after{content:"مخطط";position:absolute;inset:auto 0 0 0;background:rgba(20,51,89,.8);color:#fff;font-size:.65rem;text-align:center}
+  .media{display:grid;grid-template-columns:1.4fr 1fr;grid-auto-rows:auto;gap:10px;padding:4px 20px 16px}
+  .media figure{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .media .pl{grid-row:span 2}
+  .media img{display:block;width:100%;height:100%;object-fit:cover}
+  .media .pl img{object-fit:contain;max-height:520px;background:#fff}
+  .media .ph{height:200px}
+  .media figcaption{position:absolute;inset:auto 0 0 0;background:rgba(12,33,64,.78);color:#fff;font-size:.78rem;padding:3px 10px}
+  .media figure:only-child{grid-column:1/-1}
+  .media figure:only-child img{max-height:560px}
+  @media (max-width:680px){.media{grid-template-columns:1fr 1fr}.media .pl{grid-column:1/-1;grid-row:auto}.media .ph{height:150px}}
   .btn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:8px 14px;font-weight:600;font-size:.88rem;border:1.5px solid var(--brand);color:var(--brand);background:#fff}
   .btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
   .fin{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin:30px 0 14px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
@@ -80,6 +99,16 @@
     h2.pb{break-before:page;page-break-before:always;margin-top:0;padding-top:8px}
     .cta,.fin{break-inside:avoid;page-break-inside:avoid}
     .opt-foot .note{font-size:.8rem}
+    .media .pl img{max-height:330px}
+    .media .ph{height:125px}
+    .media figure:only-child img{max-height:380px}
+    .intro{padding:20px 0 18px}
+    .intro p{font-size:.9rem}
+    h2{margin-top:18px}
+    .opt-img{min-height:190px}
+    .opt-body{padding:12px 16px}
+    .cta{padding:18px}
+    .fin{margin-top:12px}
   }
 </style>
 </head>
@@ -100,7 +129,21 @@
 
 <main class="wrap">
 
-  <h2>في الأحياء اللي طلبتيها</h2>
+  <h2>ملخص الخيارات</h2>
+  <p class="sub">مقارنة سريعة، وتحتها تفاصيل كل خيار مع المخططات والصور</p>
+  <div class="sum"><table>
+    <thead><tr><th>#</th><th>الحي</th><th>النوع</th><th>المساحة</th><th>الغرف</th><th>السعر</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>السلامة</td><td>روف مع سطح خاص</td><td>230 م²</td><td>4</td><td><b>999,000</b> <small>عرض</small></td></tr>
+      <tr><td>2</td><td>النهضة</td><td>شقة جاهزة</td><td>157 م²</td><td>4 + خادمة</td><td><b>880,000</b></td></tr>
+      <tr><td>3</td><td>النزهة</td><td>شقة جاهزة</td><td>165 م²</td><td>5</td><td><b>630,000</b></td></tr>
+      <tr class="alt"><td>4</td><td>الرحاب</td><td>شقة أمامية — إفراغ فوري</td><td>167 م²</td><td>4</td><td><b>725,000</b></td></tr>
+      <tr class="alt"><td>5</td><td>الموسى فيو</td><td>ملحق مع سطح 255 م²</td><td>176 م²</td><td>5</td><td><b>870,000</b></td></tr>
+    </tbody></table>
+    <p class="sum-n">الخيارات 1–3 في الأحياء اللي طلبتيها · 4–5 بدائل قريبة من طلبك</p>
+  </div>
+
+  <h2 class="pb">في الأحياء اللي طلبتيها</h2>
   <p class="sub">3 خيارات متاحة حالياً في السلامة والنزهة والنهضة</p>
 
   <article class="opt">
@@ -114,8 +157,8 @@
         <div class="match"><i class="y">✓ حي السلامة</i><i class="y">✓ 4 غرف</i><i class="y">✓ شبابيك واسعة بإطلالة</i><i class="y">✓ المساحة مع السطح 230 م²</i><i class="n">السعر أعلى من الميزانية بـ 99 ألف</i></div>
       </div>
     </div>
+    <div class="media"><figure class="pl"><a href="../../assets/p-salamah-plan.jpg" target="_blank"><img src="../../assets/p-salamah-plan.jpg" alt="مخطط الروف — نموذج C"></a><figcaption>مخطط الروف — نموذج C</figcaption></figure><figure class="ph"><a href="../../assets/salamah/01.jpg" target="_blank"><img src="../../assets/salamah/01.jpg" alt="واجهة المشروع"></a><figcaption>واجهة المشروع</figcaption></figure><figure class="ph"><a href="../../assets/salamah/02.jpg" target="_blank"><img src="../../assets/salamah/02.jpg" alt="المبنى من أعلى"></a><figcaption>المبنى من أعلى</figcaption></figure></div>
     <div class="opt-foot">
-      <div class="thumbs"><a href="../../assets/salamah/01.jpg" target="_blank"><img src="../../assets/salamah/t01.jpg" alt=""></a><a href="../../assets/salamah/02.jpg" target="_blank"><img src="../../assets/salamah/t02.jpg" alt=""></a><a class="pl" href="../../assets/p-salamah-plan.jpg" target="_blank"><img src="../../assets/p-salamah-plan.jpg" alt=""></a></div>
       <div class="note">مدخل بطابع فندقي، دخول ذكي بالبصمة، عزل حراري. ضمان 25 سنة على الهيكل.</div>
       <a class="btn" href="../../p/salamah/">تفاصيل المشروع</a>
     </div>
@@ -125,13 +168,14 @@
     <div class="opt-top">
       <div class="opt-img"><img src="../../assets/p-nahda-b.jpg" alt="شقة 5 غرف — النهضة"><span class="num">2</span></div>
       <div class="opt-body">
-        <h3>شقة 5 غرف جاهزة للسكن</h3>
+        <h3>شقة 4 غرف + غرفة خادمة — جاهزة للسكن</h3>
         <div class="loc">📍 جدة — حي النهضة · جاهزة للسكن</div>
-        <div class="specs"><span>📐 157 م²</span><span>🛏 5 غرف</span><span>👑 غرفة ماستر</span></div>
+        <div class="specs"><span>📐 157 م²</span><span>🛏 4 غرف + غرفة خادمة</span><span>👑 غرفة ماستر</span><span>🚿 3 دورات مياه</span></div>
         <div class="price"><b>880,000 ر.س</b><s>990,000</s><small>سعر استرشادي — بعد الخصم</small></div>
-        <div class="match"><i class="y">✓ حي النهضة</i><i class="y">✓ 5 غرف</i><i class="y">✓ ضمن الميزانية</i><i class="y">✓ جاهزة للتمويل والإفراغ</i><i class="n">المساحة 157 م²</i><i class="n">داخلية</i></div>
+        <div class="match"><i class="y">✓ حي النهضة</i><i class="y">✓ 4 غرف + خادمة</i><i class="y">✓ ضمن الميزانية</i><i class="y">✓ جاهزة للتمويل والإفراغ</i><i class="n">المساحة 157 م²</i><i class="n">داخلية</i></div>
       </div>
     </div>
+    <div class="media"><figure class="pl"><a href="img/plan-nahda.jpg" target="_blank"><img src="img/plan-nahda.jpg" alt="مخطط الشقة — 157 م²"></a><figcaption>مخطط الشقة — 157 م²</figcaption></figure></div>
     <div class="opt-foot">
       <div class="note">آخر وحدة متاحة من هذا النموذج.</div>
       <a class="btn" href="../../p/nahda-b/">تفاصيل المشروع</a>
@@ -144,11 +188,12 @@
       <div class="opt-body">
         <h3>شقة 5 غرف جاهزة للسكن</h3>
         <div class="loc">📍 جدة — حي النزهة · جاهزة للسكن</div>
-        <div class="specs"><span>📐 165 م²</span><span>🛏 5 غرف</span></div>
+        <div class="specs"><span>📐 165 م²</span><span>🛏 5 غرف</span><span>🚿 3 دورات مياه</span><span>🔐 دخول ذكي</span></div>
         <div class="price"><b>630,000 ر.س</b><s>720,000</s><small>سعر استرشادي — بعد الخصم</small></div>
         <div class="match"><i class="y">✓ حي النزهة</i><i class="y">✓ 5 غرف</i><i class="y">✓ أقل من الميزانية بـ 270 ألف</i><i class="y">✓ جاهزة للتمويل والإفراغ</i><i class="n">المساحة 165 م²</i><i class="n">داخلية</i></div>
       </div>
     </div>
+    <div class="media"><figure class="pl"><a href="img/plan-nuzha.jpg" target="_blank"><img src="img/plan-nuzha.jpg" alt="مخطط الشقة — 5 غرف"></a><figcaption>مخطط الشقة — 5 غرف</figcaption></figure><figure class="ph"><a href="img/nuzha-1.jpg" target="_blank"><img src="img/nuzha-1.jpg" alt="المجلس"></a><figcaption>المجلس</figcaption></figure><figure class="ph"><a href="img/nuzha-2.jpg" target="_blank"><img src="img/nuzha-2.jpg" alt="الممر الداخلي"></a><figcaption>الممر الداخلي</figcaption></figure></div>
     <div class="opt-foot">
       <div class="note">أوفر خيار في القائمة. آخر وحدة متاحة من هذا النموذج.</div>
       <a class="btn" href="../../p/nuzha/">تفاصيل المشروع</a>
@@ -169,8 +214,8 @@
         <div class="match"><i class="y">✓ أمامية</i><i class="y">✓ 4 غرف</i><i class="y">✓ نوافذ واسعة وأسقف مرتفعة</i><i class="y">✓ ضمن الميزانية</i><i class="y">✓ إفراغ فوري</i><i class="n">المساحة 167 م²</i></div>
       </div>
     </div>
+    <div class="media"><figure class="pl"><a href="../../assets/rehab/plan-03.jpg" target="_blank"><img src="../../assets/rehab/plan-03.jpg" alt="مخطط الشقة الأمامية 167 م²"></a><figcaption>مخطط الشقة الأمامية 167 م²</figcaption></figure><figure class="ph"><a href="../../assets/rehab/01.jpg" target="_blank"><img src="../../assets/rehab/01.jpg" alt="الصالة (تصميم استرشادي)"></a><figcaption>الصالة (تصميم استرشادي)</figcaption></figure><figure class="ph"><a href="../../assets/rehab/04.jpg" target="_blank"><img src="../../assets/rehab/04.jpg" alt="مدخل المصعد"></a><figcaption>مدخل المصعد</figcaption></figure></div>
     <div class="opt-foot">
-      <div class="thumbs"><a href="../../assets/rehab/01.jpg" target="_blank"><img src="../../assets/rehab/t01.jpg" alt=""></a><a href="../../assets/rehab/02.jpg" target="_blank"><img src="../../assets/rehab/t02.jpg" alt=""></a><a class="pl" href="../../assets/rehab/plan-03.jpg" target="_blank"><img src="../../assets/rehab/plan-03.jpg" alt=""></a></div>
       <div class="note">سمارت هوم، غاز مركزي، تأسيس شاحن سيارات. ضمان 15 سنة على الهيكل.</div>
       <a class="btn" href="../../p/rehab/">تفاصيل المشروع</a>
     </div>
@@ -187,8 +232,8 @@
         <div class="match"><i class="y">✓ 5 غرف</i><i class="y">✓ ضمن الميزانية</i><i class="y">✓ مساحة كبيرة مع السطح</i><i class="y">✓ مجتمع سكني بحدائق</i></div>
       </div>
     </div>
+    <div class="media"><figure class="pl"><a href="../../assets/compound-plans/06.jpg" target="_blank"><img src="../../assets/compound-plans/06.jpg" alt="مخطط الملحق 176 م²"></a><figcaption>مخطط الملحق 176 م²</figcaption></figure><figure class="ph"><a href="../../assets/p-compound.jpg" target="_blank"><img src="../../assets/p-compound.jpg" alt="واجهة الكمباوند"></a><figcaption>واجهة الكمباوند</figcaption></figure></div>
     <div class="opt-foot">
-      <div class="thumbs"><a class="pl" href="../../assets/compound-plans/06.jpg" target="_blank"><img src="../../assets/compound-plans/06.jpg" alt=""></a></div>
       <div class="note">كل وحدة لها مخطط مستقل، ونرسل لك مخططات الملاحق كاملة.</div>
       <a class="btn" href="../../p/compound/">تفاصيل المشروع</a>
     </div>
