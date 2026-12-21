@@ -101,14 +101,16 @@ window.SITE = {
       ]
     },
     {
-      id: "salamah", name: "روفات 4 غرف مع سطح خاص — السلامة", type: "شقق", city: "جدة", district: "حي السلامة", status: "متاح للحجز",
-      price: "السعر عند التواصل", area: "224 – 230 م²", rooms: "4 غرف",
+      id: "salamah", name: "روفات 4 غرف مع سطح خاص — السلامة", type: "شقق", city: "جدة", district: "حي السلامة", status: "متاح للحجز", models: true,
       image: "assets/p-salamah.jpg",
       g: "assets/salamah/", gn: 2,
       plan: "assets/p-salamah-plan.jpg", planCaption: "مخطط نموذج C — 4 غرف · 3 دورات مياه · سطح 60 م²",
       features: ["مصعد خاص", "الشقة 170 م² + سطح خاص 60 م²", "3 دورات مياه", "صالة واسعة", "موقف خاص", "دخول ذكي بالبصمة", "مطبخ بغاز مركزي", "عزل حراري", "عداد خاص", "كاميرات مراقبة", "مدخل بطابع فندقي", "شبابيك واسعة بإطلالة"],
       hlTitle: "📍 قريب من", highlights: ["ممشى اليمامة", "طريق المدينة", "شارع الأمير سلطان", "مجمع U Walk", "الواجهة البحرية", "مجمع المدارس والجامعات", "مطاعم وكافيهات"],
-      payment: "🛡 الضمانات: 25 سنة على الهيكل الإنشائي · 5 سنوات على السباكة والكهرباء · 12 شهر اتحاد ملاك"
+      payment: "🛡 الضمانات: 25 سنة على الهيكل الإنشائي · 5 سنوات على السباكة والكهرباء · 12 شهر اتحاد ملاك",
+      units: [
+        {"t": "روف مع سطح خاص", "m": "C", "a": 230, "r": 4, "f": "الشقة 170 م² + سطح 60 م² · 3 دورات مياه", "p": 999000, "op": 1150000, "note": "🔥 عرض خاص", "pl": ["assets/p-salamah-plan.jpg", "assets/salamah/plan-floor.jpg"]}
+      ]
     },
     {
       id: "compound", name: "كمباوند سكني — شقق وملاحق بأسطح خاصة", type: "شقق", city: "جدة", district: "الموسى فيو", status: "متاح للحجز", models: true,
@@ -761,8 +763,8 @@ window.SITE = {
     var wide = list.length === 1;
     $("#grid").innerHTML = list.length ? list.map(function (p) {
       var n = (p.units || []).length;
-      var badge = n === 1 ? "آخر وحدة" : (p.offer ? "عرض خاص" : p.status);
-      var hot = n === 1 || p.offer || /آخر|محدود/.test(p.status);
+      var badge = n === 1 && !p.models ? "آخر وحدة" : (p.offer ? "عرض خاص" : p.status);
+      var hot = (n === 1 && !p.models) || p.offer || /آخر|محدود/.test(p.status);
       return '<article class="card' + (wide ? ' wide' : '') + '">' +
         '<div class="card-img" data-open="' + p.id + '">' + imgHtml(p) +
           '<span class="badge' + (hot ? " hot" : "") + '">' + esc(badge) + '</span><span class="type-tag">' + esc(p.type) + '</span></div>' +
@@ -819,7 +821,7 @@ window.SITE = {
       '</div>';
     }).join("");
     $$("#mUnits [data-plan]").forEach(function (b) {
-      b.onclick = function () { var u = U[+b.dataset.plan]; openLb([u.pl], 1); track("ViewContent", { contents: [{ content_id: p.id + "-" + b.dataset.plan, content_type: "product", content_name: p.name + " — مخطط" }], content_type: "product", value: u.p, currency: "SAR" }); };
+      b.onclick = function () { var u = U[+b.dataset.plan]; openLb([].concat(u.pl), 1); track("ViewContent", { contents: [{ content_id: p.id + "-" + b.dataset.plan, content_type: "product", content_name: p.name + " — مخطط" }], content_type: "product", value: u.p, currency: "SAR" }); };
     });
     $$("#mUnits [data-gal]").forEach(function (b) {
       b.onclick = function () { var u = U[+b.dataset.gal]; openLb(galList(u), +b.dataset.k); track("ViewContent", { contents: [{ content_id: p.id + "-" + b.dataset.gal, content_type: "product", content_name: p.name }], content_type: "product", value: u.p, currency: "SAR" }); };
