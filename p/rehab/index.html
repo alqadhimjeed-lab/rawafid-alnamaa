@@ -156,7 +156,7 @@ window.SITE = {
       ]
     },
     {
-      id: "nahda-a", name: "مجمع سكني جاهز للسكن — النهضة", type: "شقق", city: "جدة", district: "حي النهضة", status: "جاهز للسكن",
+      id: "nahda-a", name: "مجمع بلوبي فندقي ونادي رياضي — النهضة", type: "شقق", city: "جدة", district: "حي النهضة", status: "جاهز للسكن",
       image: "../../assets/p-nahda-a.jpg",
       features: ["لوبي فندقي", "نادي رياضي", "جلسات على السطح", "منطقة ألعاب أطفال"],
       units: [
@@ -174,7 +174,7 @@ window.SITE = {
       ]
     },
     {
-      id: "nahda-b", name: "شقة 5 غرف جاهزة — النهضة", type: "شقق", city: "جدة", district: "حي النهضة", status: "جاهز للسكن",
+      id: "nahda-b", name: "شقة 5 غرف بسعر مخفّض — النهضة", type: "شقق", city: "جدة", district: "حي النهضة", status: "جاهز للسكن",
       image: "../../assets/p-nahda-b.jpg",
       features: ["جاهزة للسكن", "غرفة ماستر", "سعر مخفّض"],
       units: [
@@ -275,8 +275,9 @@ window.SITE = {
 
   /* Hero */
   .hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background:url("../../assets/p-hamra.jpg") center 40%/cover}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,33,64,.94) 0%,rgba(12,33,64,.55) 55%,rgba(12,33,64,.25) 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background:url("../../assets/p-rehab.jpg") center 35%/cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,33,64,.9) 0%,rgba(12,33,64,.35) 45%,rgba(12,33,64,.1) 100%),linear-gradient(270deg,rgba(12,33,64,.8) 0%,rgba(12,33,64,.55) 40%,rgba(12,33,64,.05) 75%)}
+  @media (max-width:700px){.hero::after{background:linear-gradient(0deg,rgba(12,33,64,.94) 0%,rgba(12,33,64,.6) 55%,rgba(12,33,64,.3) 100%)}}
   .hero .wrap{position:relative;z-index:1;padding:80px 0 56px}
   .eyebrow{display:inline-block;color:var(--gold);font-weight:600;letter-spacing:.02em;margin-bottom:14px}
   .hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.25;font-weight:700;max-width:900px}
@@ -298,6 +299,8 @@ window.SITE = {
   .chip:hover{border-color:var(--brand);color:var(--brand)}
   .chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
   .filters-row{display:flex;flex-direction:column;gap:10px}
+  .grid-note{margin:-8px 0 18px;font-size:.88rem;color:#8a6a1f;background:#fbf3df;border-radius:12px;padding:9px 14px;width:fit-content}
+  @media (max-width:700px){.filters-row{max-width:100%;min-width:0}.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:2px 16px 6px}.filters::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;white-space:nowrap}}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
   @media(max-width:380px){.grid{grid-template-columns:1fr}}
@@ -509,6 +512,7 @@ window.SITE = {
         <div class="filters" id="typeFilters"></div>
       </div>
     </div>
+    <p class="grid-note">💬 الأسعار المعروضة <b>استرشادية</b> — السعر النهائي والعروض المتاحة عند التواصل</p>
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -768,14 +772,14 @@ window.SITE = {
       var hot = (n === 1 && !p.models) || p.offer || /آخر|محدود/.test(p.status);
       return '<article class="card' + (wide ? ' wide' : '') + '">' +
         '<div class="card-img" data-open="' + p.id + '">' + imgHtml(p) +
-          '<span class="badge' + (hot ? " hot" : "") + '">' + esc(badge) + '</span><span class="type-tag">' + esc(p.type) + '</span></div>' +
+          '<span class="badge' + (hot ? " hot" : "") + '">' + esc(badge) + '</span></div>' +
         '<div class="card-body">' +
           '<h3>' + esc(p.name) + '</h3>' +
           '<div class="loc"><svg><use href="#i-pin"/></svg>' + esc(p.city) + ' — ' + esc(p.district) + '</div>' +
           '<div class="specs"><span>📐 ' + esc(p.area) + '</span>' + (p.rooms ? '<span>🛏 ' + esc(p.rooms) + '</span>' : '') + (n ? '<span class="cnt">' + (p.models ? n + ' نماذج متاحة' : n === 1 ? 'وحدة واحدة متاحة' : n === 2 ? 'وحدتان متاحتان' : n + (n < 11 ? ' وحدات متاحة' : ' وحدة متاحة')) + '</span>' : '') + '</div>' +
           (wide && p.highlights ? '<ul class="hl">' + p.highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join("") + '</ul>' : '') +
           (wide && p.features ? '<ul class="feat">' + p.features.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join("") + '</ul>' : '') +
-          '<div><div class="price">' + esc(p.price) + '</div>' + (p.min ? '<span class="p-note">💬 سعر استرشادي — النهائي والعروض عند التواصل</span>' : '') + '</div>' +
+          '<div><div class="price">' + esc(p.price) + '</div>' + '' + '</div>' +
           '<div class="card-actions">' +
             '<a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="' + p.id + '" href="' + waLink("السلام عليكم، أبي تفاصيل مشروع: " + p.name + " (" + p.city + ")") + '"><svg><use href="#i-wa"/></svg>اطلب التفاصيل</a>' +
             '<button class="btn btn-outline" data-open="' + p.id + '">' + (n ? 'الوحدات' : 'عرض') + '</button>' +
