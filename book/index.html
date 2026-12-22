@@ -42,7 +42,7 @@
   .day small{display:block;color:var(--muted);font-size:.74rem}
   .day b{display:block;font-size:1.25rem;line-height:1.2}
   .day.on{border-color:var(--brand);background:var(--brand);color:#fff}.day.on small{color:#dbe5f3}
-  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:12px}
   .slot{border:2px solid var(--line);border-radius:12px;background:#fff;padding:9px 4px;cursor:pointer;font:inherit;font-weight:600;color:var(--ink)}
   .slot.bk{background:#f1efea;color:#a3a7ae;border-style:dashed;cursor:not-allowed;text-decoration:line-through}.slot.bk small{display:block;font-size:.7rem;text-decoration:none;color:#b07a2a}
   .slot.on{border-color:var(--brand);background:var(--brand);color:#fff}
@@ -103,7 +103,7 @@
     <h2><i>٢</i> اختر اليوم والوقت</h2>
     <div class="days" id="days"></div>
     <div class="slots" id="slots"></div>
-    <p class="hint">مواعيد المعاينة من 4 العصر إلى 9 المغرب، كل الأيام ما عدا الجمعة.</p>
+    <p class="hint">المعاينات بمواعيد محدودة يومياً من 4 العصر، كل الأيام ما عدا الجمعة.</p>
   </div>
   <div class="box">
     <h2><i>٣</i> أكّد الموعد</h2>
@@ -156,7 +156,7 @@
   var LOC={"nahda-b":"21.6145642,39.1213197","nahda-a":"21.6090031,39.1291957","nuzha":"21.6232466,39.1686747","khalidiyah":"21.561153,39.1420117","mohammadiyah":"21.6663262,39.1294391","naeem":"21.6191389,39.1507778"};
   // مواعيد محجوزة فعلاً (اليوم والوقت) — حدّثها مع كل حجز مؤكد
   var BOOKED=["2026-12-23 17:00"];
-  var SLOTS=["16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30"];
+  var SLOTS=["16:00","17:00","18:00","19:00","20:00"];
   var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
   var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   var $=function(s){return document.querySelector(s)};
@@ -243,7 +243,7 @@
     P=d;
     if(GEN){$("#bTitle").textContent="🔗 رابط تأكيد موعد";$("#bSub").textContent="للمكتب: اختر المشروع واليوم والوقت، وانسخ الرابط وأرسله للعميل.";$("#goTxt").textContent="انسخ رابط التأكيد";$("#goNote").textContent="الرابط يفتح للعميل صفحة الموعد مع إضافة للتقويم والموقع.";document.querySelector("meta[name=viewport]");}
     var qd=q.get("d"),qt=q.get("t");
-    if(!GEN&&st.p&&qd&&qt&&/^\d{4}-\d\d-\d\d$/.test(qd)&&SLOTS.indexOf(qt)>=0){st.d=qd;st.t=qt;if(showDone())return}
+    if(!GEN&&st.p&&qd&&qt&&/^\d{4}-\d\d-\d\d$/.test(qd)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(qt)){st.d=qd;st.t=qt;if(showDone())return}
     if(st.n){$("#name").value=st.n;$("#bTitle").textContent="📅 أ/ "+st.n+"، اختر موعد معاينتك";}
     if(st.p&&!proj(st.p))st.p=null;
     render();
