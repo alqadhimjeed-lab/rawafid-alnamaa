@@ -101,6 +101,25 @@ window.SITE = {
       ]
     },
     {
+      id: "darb-alharamain", name: "شقق من غرفة إلى 4 غرف بنظام الدفعات — درب الحرمين", type: "شقق", city: "جدة", district: "درب الحرمين", status: "تحت الإنشاء", models: true,
+      image: "../../assets/p-darb.jpg",
+      features: ["5 مبانٍ · 13 طابق", "شقق من غرفة إلى 4 غرف", "مساحات من 70 إلى 246 م²", "11 نموذج", "بلكونات في معظم النماذج", "غرفة ماستر بحمام خاص", "حديقة بجوار المشروع", "على شارع 54 م"],
+      payment: "💳 كاش أو تقسيط على 7 دفعات (20% · 15% · 15% · 20% · 15% · 10% · 5%). الأسعار المعروضة للدفع كاش وتزيد حسب الطابق، وسعر التقسيط أعلى بحوالي 15%. تفاصيل كل طابق في جدول النموذج",
+      units: [
+        {"b": "مبنى B و C", "m": "A", "t": "شقة", "a": 70, "r": 1, "f": "", "p": 280000, "pmax": 400000, "pl": ["../../assets/darb/plan-a.jpg", "../../assets/darb/sizes-a.jpg", "../../assets/darb/prices-a.jpg"], "note": "بلكونة 4.56 م²"},
+        {"b": "مبنى A و B و C", "m": "F", "t": "شقة", "a": 105, "r": 2, "f": "", "p": 430000, "pmax": 550000, "pl": ["../../assets/darb/plan-f.jpg", "../../assets/darb/sizes-f.jpg", "../../assets/darb/prices-f.jpg"], "note": "بلكونة 7.06 م²"},
+        {"b": "مبنى C", "m": "B1", "t": "شقة", "a": 105, "r": 2, "f": "", "p": 440000, "pmax": 560000, "pl": ["../../assets/darb/plan-b1.jpg", "../../assets/darb/sizes-b1.jpg", "../../assets/darb/prices-b1.jpg"]},
+        {"b": "مبنى B", "m": "B", "t": "شقة", "a": 105, "r": 2, "f": "", "p": 450000, "pmax": 570000, "pl": ["../../assets/darb/plan-b.jpg", "../../assets/darb/sizes-b.jpg", "../../assets/darb/prices-b.jpg"]},
+        {"b": "مبنى C", "m": "C", "t": "شقة", "a": 110, "r": 2, "f": "", "p": 440000, "pmax": 560000, "pl": ["../../assets/darb/plan-c-c.jpg", "../../assets/darb/sizes-c-c.jpg", "../../assets/darb/prices-c-c.jpg"], "note": "بلكونة 4.68 م²"},
+        {"b": "مبنى A و B", "m": "C", "t": "شقة", "a": 110, "r": 2, "f": "", "p": 460000, "pmax": 580000, "pl": ["../../assets/darb/plan-c-ab.jpg", "../../assets/darb/sizes-c-ab.jpg", "../../assets/darb/prices-c-ab.jpg"], "note": "بلكونة 4.68 م²"},
+        {"b": "مبنى A و B", "m": "E", "t": "شقة", "a": 110, "r": 2, "f": "", "p": 440000, "pmax": 560000, "pl": ["../../assets/darb/plan-e.jpg", "../../assets/darb/sizes-e.jpg", "../../assets/darb/prices-e.jpg"], "note": "بلكونة 6.84 م²"},
+        {"b": "مبنى C", "m": "D", "t": "شقة", "a": 110, "r": 3, "f": "", "p": 440000, "pmax": 560000, "pl": ["../../assets/darb/plan-d-c.jpg", "../../assets/darb/sizes-d-c.jpg", "../../assets/darb/prices-d-c.jpg"], "note": "بلكونة 4.56 م²"},
+        {"b": "مبنى A و B", "m": "D", "t": "شقة", "a": 110, "r": 3, "f": "", "p": 460000, "pmax": 580000, "pl": ["../../assets/darb/plan-d-ab.jpg", "../../assets/darb/sizes-d-ab.jpg", "../../assets/darb/prices-d-ab.jpg"], "note": "بلكونة 4.56 م²"},
+        {"b": "مبنى C", "m": "G", "t": "شقة", "a": 115, "r": 2, "f": "", "p": 430000, "pmax": 550000, "pl": ["../../assets/darb/plan-g.jpg", "../../assets/darb/sizes-g.jpg", "../../assets/darb/prices-g.jpg"], "note": "بلكونة 7.06 م²"},
+        {"b": "مبنى D و E", "m": "H", "t": "مجلس وغرفة عاملة", "a": 246, "r": 4, "f": "", "p": 1000000, "pmax": 1260000, "pl": ["../../assets/darb/plan-h.jpg", "../../assets/darb/sizes-h.jpg", "../../assets/darb/prices-h.jpg"], "note": "بلكونات 14.52 م²"}
+      ]
+    },
+    {
       id: "naeem", name: "شقق 4 غرف أمامية بإطلالة بانورامية — النعيم", type: "شقق", city: "جدة", district: "حي النعيم", status: "متاح للحجز",
       image: "../../assets/p-naeem.jpg",
       features: ["الشقة 141 م² · 4 غرف", "مدخلين", "صالة واسعة", "4 دورات مياه", "غرفة عاملة", "بلكونة", "مطبخ بغاز مركزي", "دخول ذكي", "سمارت هوم", "موقف خاص", "مصعدين", "مداخل فندقية", "نادي رياضي صحي", "أسقف مرتفعة", "إطلالة بانورامية", "كاميرات مراقبة"],
@@ -447,7 +466,7 @@ window.SITE = {
   .p-note{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:.78rem;color:#8a6a1f;background:#fbf3df;border-radius:999px;padding:3px 10px;width:fit-content}
   .m-pnote{font-size:.85rem;color:#6b5418;background:#fbf3df;border-radius:12px;padding:10px 14px;line-height:1.7}
   .u-wa{padding:9px 14px;font-size:.9rem}
-  @media(max-width:520px){.unit{grid-template-columns:minmax(0,1fr) auto}.u-wa{grid-column:1/-1}}
+  @media(max-width:520px){.unit{grid-template-columns:minmax(0,1fr) auto}.u-wa{grid-column:1/-1}.unit.stack{grid-template-columns:minmax(0,1fr)}.unit.stack .u-price{text-align:right}}
   .modal-content{padding:26px;display:grid;gap:14px}
   .m-acts{display:grid;grid-template-columns:1fr auto;gap:10px}
   .m-acts #mWa{grid-column:1/-1}
@@ -806,7 +825,7 @@ window.SITE = {
         '<div class="card-body">' +
           '<h3>' + esc(p.name) + '</h3>' +
           '<div class="loc"><svg><use href="#i-pin"/></svg>' + esc(p.city) + ' — ' + esc(p.district) + '</div>' +
-          '<div class="specs"><span>📐 ' + esc(p.area) + '</span>' + (p.rooms ? '<span>🛏 ' + esc(p.rooms) + '</span>' : '') + (n ? '<span class="cnt">' + (p.models ? n + ' نماذج متاحة' : n === 1 ? 'وحدة واحدة متاحة' : n === 2 ? 'وحدتان متاحتان' : n + (n < 11 ? ' وحدات متاحة' : ' وحدة متاحة')) + '</span>' : '') + '</div>' +
+          '<div class="specs"><span>📐 ' + esc(p.area) + '</span>' + (p.rooms ? '<span>🛏 ' + esc(p.rooms) + '</span>' : '') + (n ? '<span class="cnt">' + (p.models ? n + (n < 11 ? ' نماذج متاحة' : ' نموذج متاح') : n === 1 ? 'وحدة واحدة متاحة' : n === 2 ? 'وحدتان متاحتان' : n + (n < 11 ? ' وحدات متاحة' : ' وحدة متاحة')) + '</span>' : '') + '</div>' +
           (wide && p.highlights ? '<ul class="hl">' + p.highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join("") + '</ul>' : '') +
           (wide && p.features ? '<ul class="feat">' + p.features.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join("") + '</ul>' : '') +
           '<div><div class="price">' + esc(p.price) + '</div>' + '' + '</div>' +
@@ -844,11 +863,11 @@ window.SITE = {
       var specs = [u.a + " م²", u.r ? (u.r === 1 ? "غرفة واحدة" : u.r === 2 ? "غرفتين" : u.r + " غرف") : "", u.f].filter(Boolean);
       var priceTxt = num(u.p) + (u.pmax ? " – " + num(u.pmax) : "") + " ر.س";
       var msg = "السلام عليكم، أبي أستفسر عن وحدة في: " + p.name + "\n" + (label || u.t) + " — " + specs.join(" — ") + " — السعر المعروض: " + priceTxt;
-      return '<div class="unit">' +
+      return '<div class="unit' + (Array.isArray(u.pl) ? ' stack' : '') + '">' +
         '<div class="u-info"><b>' + labelHtml + '</b>' +
           '<span>' + esc(specs.join(" · ")) + '</span>' +
           (u.note || u.last || u.g ? '<span class="u-tags">' + (u.g ? '<i>📷 ' + (u.gl || u.gn + ' صورة') + '</i>' : '') + (u.note ? '<i>' + esc(u.note) + '</i>' : '') + (u.last ? '<i class="hot">آخر وحدة</i>' : '') + '</span>' : '') +
-          (u.pl ? '<button type="button" class="u-plan" data-plan="' + i + '">📐 شوف المخطط</button>' : '') +
+          (u.pl ? '<button type="button" class="u-plan" data-plan="' + i + '">📐 ' + (Array.isArray(u.pl) ? 'المخطط وأسعار الطوابق' : 'شوف المخطط') + '</button>' : '') +
           (u.g ? '<div class="u-gal">' + [1, 2, 3, 4].filter(function (k) { return k <= u.gn; }).map(function (k) { return '<button type="button" data-gal="' + i + '" data-k="' + k + '" aria-label="عرض الصور"><img loading="lazy" src="' + u.g + 't' + pad(k) + '.jpg" alt="">' + (k === 4 && u.gn > 4 ? '<span class="more" dir="ltr">+' + (u.gn - 4) + '</span>' : '') + '</button>'; }).join("") + '</div>' : '') +
         '</div>' +
         '<div class="u-price"><small>سعر استرشادي</small>' + (u.op ? '<s>' + num(u.op) + '</s>' : '') + '<b>' + priceTxt + '</b></div>' +
