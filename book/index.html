@@ -158,7 +158,7 @@
   var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   var $=function(s){return document.querySelector(s)};
   var q=new URLSearchParams(location.search), GEN=q.get("gen")==="1";
-  var P=[], st={p:q.get("p"),d:null,t:null};
+  var P=[], st={p:q.get("p"),d:null,t:null,n:(q.get("n")||"").slice(0,40)};
   function track(e,o){try{ttq.track(e,o||{})}catch(x){}}
   function pad(n){return (n<10?"0":"")+n}
   function riyadhNow(){var n=new Date();return new Date(n.getTime()+3*3600e3)} // ساعة الرياض كـ UTC
@@ -171,7 +171,7 @@
   function mapUrl(p){return "https://www.google.com/maps?q="+encodeURIComponent(LOC[p.id]||(p.district+"، جدة"))}
   function locText(p){return p.district+" — جدة"}
   function stamp(d,t,addMin){var a=d.split("-"),b=t.split(":");var u=new Date(Date.UTC(+a[0],a[1]-1,+a[2],+b[0]-3,+b[1]+(addMin||0)));return u.getUTCFullYear()+pad(u.getUTCMonth()+1)+pad(u.getUTCDate())+"T"+pad(u.getUTCHours())+pad(u.getUTCMinutes())+"00Z"}
-  function confirmUrl(){return BASE+"/book/?p="+encodeURIComponent(st.p)+"&d="+st.d+"&t="+st.t}
+  function confirmUrl(){return BASE+"/book/?p="+encodeURIComponent(st.p)+"&d="+st.d+"&t="+st.t+(st.n?"&n="+encodeURIComponent(st.n):"")}
   function gcal(p,title,details){return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+stamp(st.d,st.t)+"/"+stamp(st.d,st.t,60)+"&details="+encodeURIComponent(details)+"&location="+encodeURIComponent(LOC[p.id]||(p.district+"، جدة"))+"&ctz=Asia/Riyadh"}
   function ics(p,title,details){
     var e=function(s){return s.replace(/[,;\\]/g,function(c){return "\\"+c}).replace(/\n/g,"\\n")};
@@ -185,6 +185,7 @@
     var p=proj(st.p); if(!p) return false;
     $("#bookView").style.display="none"; $("#doneView").style.display="block";
     document.title="موعد معاينتك | روافد النماء";
+    if(st.n){$("#dTitle").textContent="✅ أ/ "+st.n+"، هذا موعد معاينتك";$("#dTag").textContent="موعد مؤكد";}
     $("#dImg").src="../"+p.image; $("#dImg").alt=p.name;
     $("#dName").textContent=p.name;
     $("#dDay").textContent=relLabel(st.d)+" — "+dayLabel(st.d);
@@ -193,7 +194,7 @@
     var title="معاينة: "+p.name+" — روافد النماء";
     var det="موعد معاينة مع روافد النماء\n"+p.name+"\nالموقع: "+mapUrl(p)+"\nللتواصل: wa.me/"+WA;
     $("#dG").href=gcal(p,title,det); $("#dI").href=ics(p,title,det); $("#dMap").href=mapUrl(p);
-    $("#dOk").href=wa("السلام عليكم، أأكد حضوري لموعد معاينة "+p.name+" يوم "+dayLabel(st.d)+" الساعة "+timeLabel(st.t)+" ✅");
+    $("#dOk").href=wa((st.n?"معك "+st.n+"، ":"")+"السلام عليكم، أأكد حضوري لموعد معاينة "+p.name+" يوم "+dayLabel(st.d)+" الساعة "+timeLabel(st.t)+" ✅");
     $("#dChange").onclick=function(e){e.preventDefault();track("ClickButton",{content_name:"تغيير موعد"});$("#doneView").style.display="none";$("#bookView").style.display="block";st.d=st.t=null;render();window.scrollTo(0,0)};
     $("#dG").onclick=$("#dI").onclick=function(){track("ClickButton",{content_name:"إضافة للتقويم",content_id:p.id})};
     $("#dOk").onclick=function(){track("Contact",{content_id:p.id,content_name:"تأكيد حضور معاينة"})};
@@ -224,8 +225,8 @@
   $("#go").onclick=function(){
     var p=proj(st.p); if(!p||!st.d||!st.t) return;
     var link=confirmUrl();
-    if(GEN){var c=$("#copyBox");c.style.display="block";$("#copyIn").value=link;$("#copyIn").select();(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){$("#goTxt").textContent="✓ تم نسخ رابط التأكيد"},function(){});return}
-    var nm=$("#name").value.trim();
+    if(GEN){st.n=$("#name").value.trim();link=confirmUrl();var c=$("#copyBox");c.style.display="block";$("#copyIn").value=link;$("#copyIn").select();(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){$("#goTxt").textContent="✓ تم نسخ رابط التأكيد"},function(){});return}
+    var nm=$("#name").value.trim();st.n=nm;link=confirmUrl();
     var title="معاينة: "+p.name+(nm?" — "+nm:"");
     var g=gcal(p,title,"معاينة عميل"+(nm?": "+nm:"")+"\n"+p.name+"\nالموقع: "+mapUrl(p));
     var msg="السلام عليكم، أبي أحجز موعد معاينة 📅\n\n🏠 المشروع: "+p.name+"\n📅 اليوم: "+relLabel(st.d)+" — "+dayLabel(st.d)+"\n🕔 الوقت: "+timeLabel(st.t)+(nm?"\n👤 الاسم: "+nm:"")+"\n\nرابط الموعد: "+link+"\n\n(للمكتب — أضف للتقويم: "+g+")";
@@ -237,9 +238,10 @@
 
   fetch("projects.json").then(function(r){return r.json()}).then(function(d){
     P=d;
-    if(GEN){$("#bTitle").textContent="🔗 رابط تأكيد موعد";$("#bSub").textContent="للمكتب: اختر المشروع واليوم والوقت، وانسخ الرابط وأرسله للعميل.";$("#goTxt").textContent="انسخ رابط التأكيد";$("#goNote").textContent="الرابط يفتح للعميل صفحة الموعد مع إضافة للتقويم والموقع.";$("#name").style.display="none";document.querySelector("meta[name=viewport]");}
+    if(GEN){$("#bTitle").textContent="🔗 رابط تأكيد موعد";$("#bSub").textContent="للمكتب: اختر المشروع واليوم والوقت، وانسخ الرابط وأرسله للعميل.";$("#goTxt").textContent="انسخ رابط التأكيد";$("#goNote").textContent="الرابط يفتح للعميل صفحة الموعد مع إضافة للتقويم والموقع.";document.querySelector("meta[name=viewport]");}
     var qd=q.get("d"),qt=q.get("t");
     if(!GEN&&st.p&&qd&&qt&&/^\d{4}-\d\d-\d\d$/.test(qd)&&SLOTS.indexOf(qt)>=0){st.d=qd;st.t=qt;if(showDone())return}
+    if(st.n){$("#name").value=st.n;$("#bTitle").textContent="📅 أ/ "+st.n+"، اختر موعد معاينتك";}
     if(st.p&&!proj(st.p))st.p=null;
     render();
     if(st.p){var el=document.querySelector('[data-p="'+st.p+'"]');if(el)el.scrollIntoView({block:"nearest",inline:"nearest"})}
