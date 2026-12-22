@@ -44,6 +44,7 @@
   .day.on{border-color:var(--brand);background:var(--brand);color:#fff}.day.on small{color:#dbe5f3}
   .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
   .slot{border:2px solid var(--line);border-radius:12px;background:#fff;padding:9px 4px;cursor:pointer;font:inherit;font-weight:600;color:var(--ink)}
+  .slot.bk{background:#f1efea;color:#a3a7ae;border-style:dashed;cursor:not-allowed;text-decoration:line-through}.slot.bk small{display:block;font-size:.7rem;text-decoration:none;color:#b07a2a}
   .slot.on{border-color:var(--brand);background:var(--brand);color:#fff}
   .hint{color:var(--muted);font-size:.84rem;margin-top:8px}
   input{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
@@ -153,6 +154,8 @@
 (function(){
   var WA="966557399815", BASE="https://projects.rawafidalnamaa.com";
   var LOC={"nahda-b":"21.6145642,39.1213197","nahda-a":"21.6090031,39.1291957","nuzha":"21.6232466,39.1686747","khalidiyah":"21.561153,39.1420117","mohammadiyah":"21.6663262,39.1294391","naeem":"21.6191389,39.1507778"};
+  // مواعيد محجوزة فعلاً (اليوم والوقت) — حدّثها مع كل حجز مؤكد
+  var BOOKED=["2026-12-23 17:00"];
   var SLOTS=["16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30"];
   var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
   var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
@@ -208,7 +211,7 @@
     for(var i=0;out.length<14&&i<20;i++){var d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+i));if(d.getUTCDay()===5)continue;var k=dkey(d);if(avail(k).length)out.push(k)}
     if(!st.d||out.indexOf(st.d)<0&&!GEN) st.d=st.d&&out.indexOf(st.d)>=0?st.d:null;
     $("#days").innerHTML=out.map(function(k){var d=parseD(k);return '<button class="day'+(k===st.d?' on':'')+'" data-d="'+k+'"><small>'+relLabel(k)+'</small><b>'+d.getUTCDate()+'</b><small>'+MONTHS[d.getUTCMonth()]+'</small></button>'}).join("");
-    $("#slots").innerHTML=st.d?avail(st.d).map(function(t){return '<button class="slot'+(t===st.t?' on':'')+'" data-t="'+t+'">'+timeLabel(t)+'</button>'}).join(""):'<p class="hint" style="grid-column:1/-1;margin:0">اختر اليوم أولاً</p>';
+    $("#slots").innerHTML=st.d?avail(st.d).map(function(t){var bk=!GEN&&BOOKED.indexOf(st.d+" "+t)>=0;return bk?'<button class="slot bk" disabled>'+timeLabel(t)+'<small>محجوز</small></button>':'<button class="slot'+(t===st.t?' on':'')+'" data-t="'+t+'">'+timeLabel(t)+'</button>'}).join(""):'<p class="hint" style="grid-column:1/-1;margin:0">اختر اليوم أولاً</p>';
     var p=proj(st.p), ok=p&&st.d&&st.t;
     $("#go").disabled=!ok;
     $("#sum").className="sum"+(ok?" show":"");
