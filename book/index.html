@@ -158,7 +158,7 @@
   var WA="966557399815", BASE="https://projects.rawafidalnamaa.com";
   // رابط جدول المواعيد (Apps Script Web App) — يتعبّأ بعد التفعيل
   var API="https://script.google.com/macros/s/AKfycbyiXbFDdG5DaDXf77BbwRRh-Shbj8vaIohUaoigleL8n9S7SMmOiKbRo49PVg8vM0oQ/exec";
-  var LOC={"nahda-b":"21.6145642,39.1213197","nahda-a":"21.6090031,39.1291957","nuzha":"21.6232466,39.1686747","khalidiyah":"21.561153,39.1420117","mohammadiyah":"21.6663262,39.1294391","naeem":"21.6191389,39.1507778"};
+  var LOC={"nahda-b":"21.6145642,39.1213197","nahda-a":"21.6090031,39.1291957","nuzha":"21.6232466,39.1686747","khalidiyah":"21.561153,39.1420117","mohammadiyah":"21.6663262,39.1294391","naeem":"21.6191389,39.1507778","darb-alharamain":"https://maps.app.goo.gl/M2AivKGBDWskatVL8"};
   // مواعيد محجوزة فعلاً (اليوم والوقت) — حدّثها مع كل حجز مؤكد
   var BOOKED=["2026-12-23 17:00"];
   var SLOTS=["16:00","17:00","18:00","19:00","20:00"];
@@ -176,7 +176,7 @@
   function relLabel(s){var t=dkey(riyadhNow()),tm=dkey(new Date(riyadhNow().getTime()+864e5));return s===t?"اليوم":s===tm?"بكرة":DAYS[parseD(s).getUTCDay()]}
   function timeLabel(t){var h=+t.split(":")[0],m=t.split(":")[1];var hh=h>12?h-12:h;return hh+":"+m+(h<12?" صباحاً":" مساءً")}
   function proj(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return null}
-  function mapUrl(p){return "https://www.google.com/maps?q="+encodeURIComponent(LOC[p.id]||(p.district+"، جدة"))}
+  function mapUrl(p){var l=LOC[p.id]||"";return /^https:/.test(l)?l:"https://www.google.com/maps?q="+encodeURIComponent(LOC[p.id]||(p.district+"، جدة"))}
   function locText(p){return p.district+" — جدة"}
   function stamp(d,t,addMin){var a=d.split("-"),b=t.split(":");var u=new Date(Date.UTC(+a[0],a[1]-1,+a[2],+b[0]-3,+b[1]+(addMin||0)));return u.getUTCFullYear()+pad(u.getUTCMonth()+1)+pad(u.getUTCDate())+"T"+pad(u.getUTCHours())+pad(u.getUTCMinutes())+"00Z"}
   function confirmUrl(){return BASE+"/book/?p="+encodeURIComponent(st.p)+"&d="+st.d+"&t="+st.t+(st.n?"&n="+encodeURIComponent(st.n):"")}
