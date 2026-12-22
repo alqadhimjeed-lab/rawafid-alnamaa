@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>كمباوند سكني — شقق وملاحق بأسطح خاصة | روافد النماء</title>
 <meta name="claude:search" content="صفحة هبوط عقارية باللغة العربية لعرض مشاريع سكنية في جدة. يتصفح الزائر المشروع وتفاصيله وموقعه ويتواصل عبر واتساب أو يعبئ نموذج تسجيل اهتمام. تصميم بألوان خضراء داكنة وذهبية مع صورة المبنى. Real estate landing page with WhatsApp contact and social links.">
-<meta name="description" content="تبدأ من 486,887 ر.س — مجتمع سكني متكامل، شقق من 3 إلى 5 غرف، ملاحق بأسطح خاصة حتى 313 م²، غرفة سائق في الملاحق">
+<meta name="description" content="تبدأ من 486,887 ريال — مجتمع سكني متكامل، شقق من 3 إلى 5 غرف، ملاحق بأسطح خاصة حتى 313 م²، غرفة سائق في الملاحق">
 <meta property="og:title" content="كمباوند سكني — شقق وملاحق بأسطح خاصة | روافد النماء">
-<meta property="og:description" content="تبدأ من 486,887 ر.س — مجتمع سكني متكامل، شقق من 3 إلى 5 غرف، ملاحق بأسطح خاصة حتى 313 م²، غرفة سائق في الملاحق">
+<meta property="og:description" content="تبدأ من 486,887 ريال — مجتمع سكني متكامل، شقق من 3 إلى 5 غرف، ملاحق بأسطح خاصة حتى 313 م²، غرفة سائق في الملاحق">
 <meta property="og:image" content="https://projects.rawafidalnamaa.com/assets/p-compound.jpg">
 <meta property="og:url" content="https://projects.rawafidalnamaa.com/p/compound/">
 <meta property="og:type" content="website">
@@ -733,7 +733,7 @@ window.SITE = {
     if (!U.length) { p.min = parseInt(String(p.price || "").replace(/[^0-9]/g, ""), 10) || 0; return; }
     var P = U.map(function (u) { return u.p; }), A = U.map(function (u) { return u.a; }), Rm = U.map(function (u) { return u.r; }).filter(Boolean);
     p.min = Math.min.apply(0, P);
-    p.price = (U.length > 1 ? "من " : "") + num(p.min) + " ر.س";
+    p.price = (U.length > 1 ? "تبدأ من " : "") + num(p.min) + " ريال";
     p.area = range(Math.min.apply(0, A), Math.max.apply(0, A), " م²");
     p.rooms = Rm.length ? range(Math.min.apply(0, Rm), Math.max.apply(0, Rm), " غرف") : "";
     p.offer = U.some(function (u) { return u.op; });
@@ -865,7 +865,7 @@ window.SITE = {
       var label = [u.b, u.m ? "نموذج " + u.m : "", u.t !== "شقة" ? u.t : ""].filter(Boolean).join(" · ");
       var labelHtml = [u.b ? esc(u.b) : "", u.m ? 'نموذج <bdi dir="ltr">' + esc(u.m) + '</bdi>' : "", u.t !== "شقة" ? esc(u.t) : ""].filter(Boolean).join(" · ") || esc(u.t);
       var specs = [u.a + " م²", u.r ? (u.r === 1 ? "غرفة واحدة" : u.r === 2 ? "غرفتين" : u.r + " غرف") : "", u.f].filter(Boolean);
-      var priceTxt = num(u.p) + (u.pmax ? " – " + num(u.pmax) : "") + " ر.س";
+      var priceTxt = num(u.p) + (u.pmax ? " – " + num(u.pmax) : "") + " ريال";
       var msg = "السلام عليكم، أبي أستفسر عن وحدة في: " + p.name + "\n" + (label || u.t) + " — " + specs.join(" — ") + " — السعر المعروض: " + priceTxt;
       return '<div class="unit' + (Array.isArray(u.pl) ? ' stack' : '') + '">' +
         '<div class="u-info"><b>' + labelHtml + '</b>' +
