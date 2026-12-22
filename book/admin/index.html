@@ -52,7 +52,7 @@
 <main id="main"><div class="empty">جاري التحميل…</div></main>
 <script>
 (function(){
-  var API=""; // نفس رابط Apps Script في صفحة الحجز
+  var API="https://script.google.com/macros/s/AKfycbyiXbFDdG5DaDXf77BbwRRh-Shbj8vaIohUaoigleL8n9S7SMmOiKbRo49PVg8vM0oQ/exec"; // نفس رابط Apps Script في صفحة الحجز
   var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   var $=function(s){return document.querySelector(s)}, main=$("#main"), showX=false;
   function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
