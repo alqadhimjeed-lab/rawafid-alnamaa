@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مواعيدي">
+<meta name="theme-color" content="#143359">
+<title>مواعيدي | روافد النماء</title>
+<link rel="icon" type="image/png" href="../../assets/mark.png">
+<link rel="apple-touch-icon" href="../../assets/mark.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f4f2ed;--ink:#14233a;--muted:#5b6575;--line:#e3e1db;--brand:#143359;--wa:#1fa855}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:40px}
+  .top{background:var(--brand);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;position:sticky;top:0;z-index:5}
+  .top .r{display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto}
+  .top h1{font-size:1.2rem}
+  .top button,.top a{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer;text-decoration:none}
+  .stats{display:flex;gap:8px;max-width:720px;margin:10px auto 0}
+  .stats div{flex:1;background:rgba(255,255,255,.1);border-radius:12px;padding:6px;text-align:center;font-size:.75rem}
+  .stats b{display:block;font-size:1.25rem}
+  main{max-width:720px;margin:0 auto;padding:12px 14px}
+  h2{font-size:.95rem;color:var(--brand);margin:16px 4px 8px}
+  .it{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:70px 1fr;gap:10px}
+  .it.x{opacity:.5}
+  .tm{background:#eaf0f8;border-radius:12px;text-align:center;padding:8px 4px;color:var(--brand);font-weight:700;align-self:start}
+  .tm small{display:block;font-weight:500;font-size:.72rem;color:var(--muted)}
+  .nm{font-weight:700}
+  .pj{font-size:.84rem;color:var(--muted)}
+  .st{display:inline-block;font-size:.72rem;border-radius:99px;padding:1px 9px;margin-inline-start:6px;font-weight:600;vertical-align:middle}
+  .st.جديد{background:#fff3d6;color:#8a6a1f}.st.مؤكد{background:#e3edfb;color:#143359}.st.حضر{background:#e6f4ec;color:#1d7a46}.st.ملغي{background:#f6e3e1;color:#b3261e}
+  .acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+  .acts a,.acts button{flex:1;min-width:60px;text-align:center;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 4px;font:inherit;font-size:.8rem;color:var(--ink);text-decoration:none;cursor:pointer}
+  .acts .w{background:var(--wa);border-color:var(--wa);color:#fff}
+  .empty{text-align:center;color:var(--muted);padding:30px 10px}
+  .login{max-width:380px;margin:60px auto;background:#fff;border-radius:18px;padding:22px;border:1px solid var(--line)}
+  .login h2{margin:0 0 10px}
+  input{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;direction:ltr;text-align:center}
+  .btn{width:100%;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-weight:700;padding:11px;cursor:pointer}
+  .msg{color:#b3261e;font-size:.85rem;text-align:center;margin-top:6px}
+  .tabs{display:flex;gap:6px;margin-top:4px}
+  .tabs button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px;font:inherit;font-size:.85rem;cursor:pointer}
+  .tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="top"><div class="r"><h1>📅 مواعيدي</h1><div><a href="../?gen=1">+ موعد</a> <button id="rf">↻ تحديث</button></div></div>
+  <div class="stats" id="stats"></div></div>
+<main id="main"><div class="empty">جاري التحميل…</div></main>
+<script>
+(function(){
+  var API=""; // نفس رابط Apps Script في صفحة الحجز
+  var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var $=function(s){return document.querySelector(s)}, main=$("#main"), showX=false;
+  function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function pd(s){var a=s.split("-");return new Date(Date.UTC(+a[0],a[1]-1,+a[2]))}
+  function lbl(s,today){var t=pd(today),d=pd(s),diff=Math.round((d-t)/864e5);var n=DAYS[d.getUTCDay()]+" "+d.getUTCDate()+" "+MONTHS[d.getUTCMonth()];return diff===0?"اليوم — "+n:diff===1?"بكرة — "+n:n}
+  function tl(t){var h=+t.split(":")[0];return (h>12?h-12:h)+":"+t.split(":")[1]}
+  function intl(p){p=String(p||"").replace(/\D/g,"");return /^05\d{8}$/.test(p)?"966"+p.slice(1):p}
+  function login(msg){
+    $("#stats").innerHTML="";
+    main.innerHTML='<div class="login"><h2>🔒 دخول مواعيدي</h2><p style="color:#5b6575;font-size:.9rem">اكتب الرمز السري الموجود في أول كود الجدول.</p><input id="k" placeholder="الرمز السري" autocomplete="off"><button class="btn" id="kb">دخول</button><p class="msg">'+(msg||"")+'</p></div>';
+    $("#kb").onclick=function(){var v=$("#k").value.trim();if(!v)return;localStorage.setItem("rk",v);load()};
+  }
+  function load(){
+    if(!API){main.innerHTML='<div class="empty">الصفحة تشتغل بعد ربط جدول قوقل شيت.</div>';return}
+    var k=localStorage.getItem("rk"); if(!k)return login();
+    main.innerHTML='<div class="empty">جاري التحميل…</div>';
+    fetch(API+"?action=list&key="+encodeURIComponent(k)).then(function(r){return r.json()}).then(function(r){
+      if(!r.ok){localStorage.removeItem("rk");return login("الرمز غير صحيح")}
+      render(r.items,r.today);
+    }).catch(function(){main.innerHTML='<div class="empty">تعذّر الاتصال، جرّب تحديث.</div>'});
+  }
+  function render(items,today){
+    var act=items.filter(function(i){return i.status!=="ملغي"});
+    var nT=act.filter(function(i){return i.d===today}).length, nNew=act.filter(function(i){return i.status==="جديد"}).length;
+    $("#stats").innerHTML='<div><b>'+nT+'</b>اليوم</div><div><b>'+act.length+'</b>القادمة</div><div><b>'+nNew+'</b>جديد</div>';
+    var list=showX?items:act, html='<div class="tabs"><button data-x="0" class="'+(showX?"":"on")+'">القادمة</button><button data-x="1" class="'+(showX?"on":"")+'">الكل مع الملغي</button></div>', cur="";
+    if(!list.length)html+='<div class="empty">ما فيه مواعيد قادمة 🌙</div>';
+    list.forEach(function(i){
+      if(i.d!==cur){cur=i.d;html+='<h2>'+lbl(i.d,today)+'</h2>'}
+      var ph=intl(i.phone);
+      html+='<div class="it'+(i.status==="ملغي"?" x":"")+'"><div class="tm">'+tl(i.t)+'<small>مساءً</small></div><div><div class="nm">'+esc(i.n||"بدون اسم")+'<span class="st '+esc(i.status)+'">'+esc(i.status)+'</span></div><div class="pj">🏠 '+esc(i.pname)+'</div><div class="pj">'+(i.phone?'📞 <span dir="ltr">'+esc(i.phone)+'</span> · ':'')+'المصدر: '+esc(i.src)+'</div></div><div class="acts">'+
+        (ph?'<a class="w" target="_blank" href="https://wa.me/'+ph+'?text='+encodeURIComponent("حيّاك الله "+(i.n||"")+" 🌷 نذكّرك بموعد معاينة "+i.pname+" — "+lbl(i.d,today)+" الساعة "+tl(i.t)+" مساءً.\nرابط الموعد: https://projects.rawafidalnamaa.com/book/?p="+i.p+"&d="+i.d+"&t="+i.t+(i.n?"&n="+encodeURIComponent(i.n):""))+'">واتساب</a><a href="tel:'+esc(i.phone)+'">اتصال</a>':'')+
+        (i.status!=="مؤكد"&&i.status!=="حضر"?'<button data-r="'+i.row+'" data-s="مؤكد">تأكيد</button>':'')+
+        (i.status!=="حضر"?'<button data-r="'+i.row+'" data-s="حضر">✓ حضر</button>':'')+
+        (i.status!=="ملغي"?'<button data-r="'+i.row+'" data-s="ملغي">إلغاء</button>':'<button data-r="'+i.row+'" data-s="جديد">استرجاع</button>')+
+        '</div></div>';
+    });
+    main.innerHTML=html;
+  }
+  document.addEventListener("click",function(e){
+    var x=e.target.closest("[data-x]");if(x){showX=x.dataset.x==="1";load();return}
+    var b=e.target.closest("[data-r]");if(!b)return;
+    if(b.dataset.s==="ملغي"&&!confirm("تلغي هذا الموعد؟ يرجع الوقت متاح للعملاء."))return;
+    b.textContent="…";
+    fetch(API+"?action=status&key="+encodeURIComponent(localStorage.getItem("rk"))+"&row="+b.dataset.r+"&status="+encodeURIComponent(b.dataset.s)).then(load,load);
+  });
+  $("#rf").onclick=load;
+  load();
+})();
+</script>
+</body>
+</html>

@@ -49,6 +49,7 @@
   .hint{color:var(--muted);font-size:.84rem;margin-top:8px}
   input{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
   input:focus{outline:none;border-color:var(--brand)}
+  .err{color:#b3261e;font-size:.85rem;min-height:0;margin-top:6px}.err:empty{display:none}
   .sum{display:none;background:var(--soft);border-radius:14px;padding:12px 14px;margin:4px 0 14px;font-size:.92rem}
   .sum.show{display:block}
   .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:13px 16px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;color:#fff;background:var(--brand)}
@@ -107,7 +108,9 @@
   </div>
   <div class="box">
     <h2><i>٣</i> أكّد الموعد</h2>
-    <input id="name" placeholder="اسمك (اختياري)" autocomplete="name">
+    <input id="name" placeholder="اسمك" autocomplete="name">
+    <input id="phone" type="tel" inputmode="tel" dir="ltr" placeholder="رقم جوالك  05xxxxxxxx" autocomplete="tel" style="margin-top:10px;text-align:right">
+    <p class="err" id="err"></p>
     <div class="sum" id="sum" style="margin-top:12px"></div>
     <button class="btn btn-wa" id="go" disabled><svg><use href="#wa"/></svg><span id="goTxt">أكّد الموعد عبر واتساب</span></button>
     <div class="copy" id="copyBox"><input id="copyIn" readonly></div>
@@ -153,6 +156,8 @@
 <script>
 (function(){
   var WA="966557399815", BASE="https://projects.rawafidalnamaa.com";
+  // رابط جدول المواعيد (Apps Script Web App) — يتعبّأ بعد التفعيل
+  var API="";
   var LOC={"nahda-b":"21.6145642,39.1213197","nahda-a":"21.6090031,39.1291957","nuzha":"21.6232466,39.1686747","khalidiyah":"21.561153,39.1420117","mohammadiyah":"21.6663262,39.1294391","naeem":"21.6191389,39.1507778"};
   // مواعيد محجوزة فعلاً (اليوم والوقت) — حدّثها مع كل حجز مؤكد
   var BOOKED=["2026-12-23 17:00"];
@@ -181,6 +186,8 @@
     var body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Rawafid Alnamaa//AR","BEGIN:VEVENT","UID:"+st.p+"-"+stamp(st.d,st.t)+"@rawafidalnamaa","DTSTAMP:"+stamp(dkey(riyadhNow()),"03:00"),"DTSTART:"+stamp(st.d,st.t),"DTEND:"+stamp(st.d,st.t,60),"SUMMARY:"+e(title),"DESCRIPTION:"+e(details),"LOCATION:"+e(LOC[p.id]||(p.district+"، جدة")),"BEGIN:VALARM","TRIGGER:-PT60M","ACTION:DISPLAY","DESCRIPTION:"+e(title),"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
     return URL.createObjectURL(new Blob([body],{type:"text/calendar;charset=utf-8"}));
   }
+  function normPhone(v){v=String(v||"").replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c)}).replace(/[۰-۹]/g,function(c){return "۰۱۲۳۴۵۶۷۸۹".indexOf(c)}).replace(/\D/g,"");if(/^9665\d{8}$/.test(v))v="0"+v.slice(3);else if(/^5\d{8}$/.test(v))v="0"+v;else if(/^009665\d{8}$/.test(v))v="0"+v.slice(5);return /^05\d{8}$/.test(v)?v:""}
+  function save(p,nm,ph,key){if(!API)return Promise.resolve({ok:true,skip:true});var ctl=new AbortController();setTimeout(function(){ctl.abort()},8000);return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({p:p.id,pname:p.name,d:st.d,t:st.t,n:nm,phone:ph,key:key||""}),signal:ctl.signal}).then(function(r){return r.json()}).catch(function(){return {ok:true,offline:true}})}
   function wa(msg){return "https://wa.me/"+WA+"?text="+encodeURIComponent(msg)}
 
   /* ===== وضع الموعد المؤكد ===== */
@@ -227,21 +234,38 @@
   });
   $("#go").onclick=function(){
     var p=proj(st.p); if(!p||!st.d||!st.t) return;
-    var link=confirmUrl();
-    if(GEN){st.n=$("#name").value.trim();link=confirmUrl();var c=$("#copyBox");c.style.display="block";$("#copyIn").value=link;$("#copyIn").select();(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){$("#goTxt").textContent="✓ تم نسخ رابط التأكيد"},function(){});return}
-    var nm=$("#name").value.trim();st.n=nm;link=confirmUrl();
-    var title="معاينة: "+p.name+(nm?" — "+nm:"");
-    var g=gcal(p,title,"معاينة عميل"+(nm?": "+nm:"")+"\n"+p.name+"\nالموقع: "+mapUrl(p));
-    var msg="السلام عليكم، أبي أحجز موعد معاينة 📅\n\n🏠 المشروع: "+p.name+"\n📅 اليوم: "+relLabel(st.d)+" — "+dayLabel(st.d)+"\n🕔 الوقت: "+timeLabel(st.t)+(nm?"\n👤 الاسم: "+nm:"")+"\n\nرابط الموعد: "+link+"\n\n(للمكتب — أضف للتقويم: "+g+")";
-    track("Schedule",{content_id:p.id,content_type:"product",content_name:p.name});
-    window.open(wa(msg),"_blank");
-    history.replaceState(null,"",link.replace(BASE,""));
-    showDone();window.scrollTo(0,0);
+    var nm=$("#name").value.trim(), raw=$("#phone").value.trim(), ph=normPhone(raw);
+    $("#err").textContent="";
+    if(GEN){
+      if(raw&&!ph){$("#err").textContent="رقم الجوال غير صحيح";return}
+      st.n=nm;var link=confirmUrl();var c=$("#copyBox");c.style.display="block";$("#copyIn").value=link;$("#copyIn").select();
+      (navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){$("#goTxt").textContent="✓ تم نسخ رابط التأكيد"},function(){});
+      var k=localStorage.getItem("rk");
+      if(API&&k)save(p,nm,ph,k).then(function(r){$("#goNote").textContent=r.ok&&!r.offline?"✓ انحفظ الموعد في جدول مواعيدك":"تعذّر الحفظ في الجدول — أضفه يدوياً"});
+      else if(API)$("#goNote").textContent="لحفظ الموعد في جدولك، افتح صفحة مواعيدي مرة وسجّل الرمز.";
+      return;
+    }
+    if(!nm){$("#err").textContent="اكتب اسمك عشان نأكد الموعد";$("#name").focus();return}
+    if(!ph){$("#err").textContent="اكتب رقم جوال صحيح يبدأ بـ 05";$("#phone").focus();return}
+    st.n=nm;var link=confirmUrl();
+    var g=gcal(p,"معاينة: "+p.name+" — "+nm,"معاينة عميل: "+nm+"\nالجوال: "+ph+"\n"+p.name+"\nالموقع: "+mapUrl(p));
+    var msg="السلام عليكم، أبي أحجز موعد معاينة 📅\n\n🏠 المشروع: "+p.name+"\n📅 اليوم: "+relLabel(st.d)+" — "+dayLabel(st.d)+"\n🕔 الوقت: "+timeLabel(st.t)+"\n👤 الاسم: "+nm+"\n📞 الجوال: "+ph+"\n\nرابط الموعد: "+link+"\n\n(للمكتب — أضف للتقويم: "+g+")";
+    var w=API?window.open("","_blank"):null;
+    $("#go").disabled=true;$("#goTxt").textContent="جاري الحجز…";
+    save(p,nm,ph).then(function(r){
+      $("#goTxt").textContent="أكّد الموعد عبر واتساب";
+      if(r&&r.taken){if(w)w.close();BOOKED.push(st.d+" "+st.t);st.t=null;render();$("#err").textContent="هذا الوقت انحجز قبل شوي 🙏 اختر وقت ثاني";return}
+      track("Schedule",{content_id:p.id,content_type:"product",content_name:p.name});
+      if(w)w.location.href=wa(msg);else window.open(wa(msg),"_blank");
+      history.replaceState(null,"",link.replace(BASE,""));
+      showDone();window.scrollTo(0,0);
+    });
   };
 
   fetch("projects.json").then(function(r){return r.json()}).then(function(d){
     P=d;
-    if(GEN){$("#bTitle").textContent="🔗 رابط تأكيد موعد";$("#bSub").textContent="للمكتب: اختر المشروع واليوم والوقت، وانسخ الرابط وأرسله للعميل.";$("#goTxt").textContent="انسخ رابط التأكيد";$("#goNote").textContent="الرابط يفتح للعميل صفحة الموعد مع إضافة للتقويم والموقع.";document.querySelector("meta[name=viewport]");}
+    if(GEN){$("#bTitle").textContent="🔗 رابط تأكيد موعد";$("#bSub").textContent="للمكتب: اختر المشروع واليوم والوقت، وانسخ الرابط وأرسله للعميل.";$("#goTxt").textContent="انسخ رابط التأكيد";$("#goNote").textContent="الرابط يفتح للعميل صفحة الموعد مع إضافة للتقويم والموقع.";$("#name").placeholder="اسم العميل";$("#phone").placeholder="جوال العميل (اختياري)";document.querySelector("meta[name=viewport]");}
+    if(API)fetch(API+"?action=slots").then(function(r){return r.json()}).then(function(r){if(r&&r.booked){r.booked.forEach(function(x){if(BOOKED.indexOf(x)<0)BOOKED.push(x)});if($("#bookView").style.display!=="none")render()}}).catch(function(){});
     var qd=q.get("d"),qt=q.get("t");
     if(!GEN&&st.p&&qd&&qt&&/^\d{4}-\d\d-\d\d$/.test(qd)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(qt)){st.d=qd;st.t=qt;if(showDone())return}
     if(st.n){$("#name").value=st.n;$("#bTitle").textContent="📅 أ/ "+st.n+"، اختر موعد معاينتك";}
