@@ -450,6 +450,7 @@ window.SITE = {
   @media(max-width:520px){.unit{grid-template-columns:minmax(0,1fr) auto}.u-wa{grid-column:1/-1}}
   .modal-content{padding:26px;display:grid;gap:14px}
   .m-acts{display:grid;grid-template-columns:1fr auto;gap:10px}
+  .m-acts #mWa{grid-column:1/-1}
   .btn-share{background:var(--soft);color:var(--brand)}
   .back-all{display:none;color:var(--brand);font-weight:600;text-decoration:none;font-size:.95rem}
   body.focus .hero, body.focus #projects{display:none}
@@ -505,6 +506,7 @@ window.SITE = {
     <div class="hero-ctas">
       <a href="#projects" class="btn btn-primary" style="background:#fff;color:var(--brand)">تصفّح المشاريع</a>
       <a class="btn btn-ghost" data-wa data-source="الواجهة الرئيسية"><svg><use href="#i-wa"/></svg>استشارة مجانية</a>
+      <a class="btn btn-ghost" href="/book/" data-book>📅 احجز معاينة</a>
     </div>
     <div class="stats">
       <div><b id="stProjects"></b><span>مشاريع في جدة</span></div>
@@ -667,6 +669,7 @@ window.SITE = {
       <figure id="mPlanWrap" class="plan"><img id="mPlan" alt="" loading="lazy"><figcaption id="mPlanCap"></figcaption></figure>
       <div class="m-acts">
         <a class="btn btn-wa" id="mWa"><svg><use href="#i-wa"/></svg>أبي تفاصيل هذا المشروع</a>
+        <a class="btn btn-outline" id="mBook" href="/book/">📅 احجز معاينة</a>
         <button class="btn btn-share" id="mShare" type="button">🔗 نسخ رابط المشروع</button>
       </div>
     </div>
@@ -879,6 +882,8 @@ window.SITE = {
     wa.href = waLink("السلام عليكم، أبي تفاصيل مشروع: " + p.name + " (" + p.city + ")");
     wa.target = "_blank"; wa.rel = "noopener";
     wa.onclick = function () { track("Contact", projectProps(p)); };
+    var bk = $("#mBook"); bk.href = "/book/?p=" + encodeURIComponent(p.id);
+    bk.onclick = function () { track("ClickButton", { content_id: p.id, content_name: "احجز معاينة" }); };
     var sh = $("#mShare"), url = (S.siteUrl || location.origin) + "/p/" + p.id + "/";
     sh.textContent = "🔗 نسخ رابط المشروع";
     sh.onclick = function () {
