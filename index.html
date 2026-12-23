@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://projects.rawafidalnamaa.com/assets/p-rehab.jpg">
 <meta property="og:url" content="https://projects.rawafidalnamaa.com/">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://projects.rawafidalnamaa.com/">
 <link rel="icon" type="image/png" href="assets/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +20,8 @@
 <script>
 /* =====================================================================
    ⚙️  الإعدادات — عدّل هذا القسم فقط
+   ⚠️  بعد أي تعديل في هذا الملف شغّل: node tools/build.js
+       (يحدّث صفحات المشاريع p/ وخريطة الموقع والنص الجاهز لقوقل — لا تعدّل p/ يدوياً)
    ===================================================================== */
 window.SITE = {
   brand: "روافد النماء",
@@ -101,6 +104,7 @@ window.SITE = {
       ]
     },
     {
+      seo: "286 شقة، مسبح داخلي، نادي رياضي، سينما، ومساحات من 70 إلى 246 م²",   // وصف قوقل (اختياري — بدونه تُستخدم أول 4 مزايا)
       id: "darb-alharamain", name: "شقق من غرفة إلى 4 غرف بنظام الدفعات — درب الحرمين", type: "شقق", city: "جدة", district: "درب الحرمين", status: "قيد الإنشاء", models: true,
       image: "assets/p-darb.jpg",
       g: "assets/darb/", gn: 9,
@@ -482,7 +486,8 @@ window.SITE = {
   body.focus .modal-close{display:none}
   body.focus .back-all{display:inline-block}
   @media(max-width:520px){.m-acts{grid-template-columns:1fr}}
-  .modal-content h3{font-size:1.5rem;color:var(--brand)}
+  .card h3 a{color:inherit;text-decoration:none}
+  .modal-content h3,.modal-content h1{font-size:1.5rem;color:var(--brand)}
   .modal-close{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:1.4rem;line-height:1;box-shadow:var(--shadow)}
   .feat{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none}
   .feat li{background:var(--bg);padding:8px 12px;border-radius:8px;font-size:.92rem}
@@ -525,16 +530,17 @@ window.SITE = {
   <div class="wrap">
     <span class="eyebrow">تسويق مشاريع عقارية مختارة في جدة</span>
     <h1>بيتك الجديد في جدة <br>يبدأ من هنا</h1>
-    <p data-tagline style="white-space:pre-line"></p>
+    <p data-tagline style="white-space:pre-line">نسوّق لك أفضل المشاريع العقارية بمواقع مميزة وأسعار 
+مباشرة من المطوّر</p>
     <div class="hero-ctas">
       <a href="#projects" class="btn btn-primary" style="background:#fff;color:var(--brand)">تصفّح المشاريع</a>
       <a class="btn btn-ghost" data-wa data-source="الواجهة الرئيسية"><svg><use href="#i-wa"/></svg>استشارة مجانية</a>
       <a class="btn btn-ghost" href="/book/" data-book>📅 احجز معاينة</a>
     </div>
     <div class="stats">
-      <div><b id="stProjects"></b><span>مشاريع في جدة</span></div>
-      <div><b id="stUnits"></b><span>وحدة متاحة الآن</span></div>
-      <div><b id="stFrom"></b><span>أسعار تبدأ من</span></div>
+      <div><b id="stProjects">12</b><span>مشاريع في جدة</span></div>
+      <div><b id="stUnits">+137</b><span>وحدة متاحة الآن</span></div>
+      <div><b id="stFrom">280 ألف</b><span>أسعار تبدأ من</span></div>
     </div>
   </div>
 </section>
@@ -552,7 +558,7 @@ window.SITE = {
       </div>
     </div>
     <p class="grid-note">💬 الأسعار المعروضة <b>استرشادية</b> — السعر النهائي والعروض المتاحة عند التواصل</p>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid"><!--pre--><article class="card"><div class="card-img" data-open="rehab"><img loading="lazy" src="assets/p-rehab.jpg" alt="شقق وملاحق 4 غرف — إفراغ فوري — الرحاب"><span class="badge">جاهز للسكن</span></div><div class="card-body"><h3><a href="/p/rehab/" data-open="rehab">شقق وملاحق 4 غرف — إفراغ فوري — الرحاب</a></h3><div class="loc"><svg><use href="#i-pin"></use></svg>جدة — حي الرحاب</div><div class="specs"><span>📐 142 – 186 م²</span><span>🛏 4 غرف</span><span class="cnt">9 نماذج متاحة</span></div><div><div class="price">تبدأ من 660,000 ريال</div></div><div class="card-actions"><a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="rehab" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%B4%D9%82%D9%82%20%D9%88%D9%85%D9%84%D8%A7%D8%AD%D9%82%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A5%D9%81%D8%B1%D8%A7%D8%BA%20%D9%81%D9%88%D8%B1%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B1%D8%AD%D8%A7%D8%A8%20(%D8%AC%D8%AF%D8%A9)"><svg><use href="#i-wa"></use></svg>اطلب التفاصيل</a><a class="btn btn-outline" href="/p/rehab/" data-open="rehab">الوحدات</a></div></div></article><article class="card"><div class="card-img" data-open="hamra"><img loading="lazy" src="assets/p-hamra.jpg" alt="شقق وبنتهاوس وروفات — الحمراء"><span class="badge">متاح للحجز</span></div><div class="card-body"><h3><a href="/p/hamra/" data-open="hamra">شقق وبنتهاوس وروفات — الحمراء</a></h3><div class="loc"><svg><use href="#i-pin"></use></svg>جدة — حي الحمراء</div><div class="specs"><span>📐 98 – 300 م²</span><span>🛏 2 – 6 غرف</span><span class="cnt">7 نماذج متاحة</span></div><div><div class="price">تبدأ من 690,000 ريال</div></div><div class="card-actions"><a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="hamra" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%B4%D9%82%D9%82%20%D9%88%D8%A8%D9%86%D8%AA%D9%87%D8%A7%D9%88%D8%B3%20%D9%88%D8%B1%D9%88%D9%81%D8%A7%D8%AA%20%E2%80%94%20%D8%A7%D9%84%D8%AD%D9%85%D8%B1%D8%A7%D8%A1%20(%D8%AC%D8%AF%D8%A9)"><svg><use href="#i-wa"></use></svg>اطلب التفاصيل</a><a class="btn btn-outline" href="/p/hamra/" data-open="hamra">الوحدات</a></div></div></article><article class="card"><div class="card-img" data-open="shati"><img loading="lazy" src="assets/p-shati.jpg" alt="شقق فاخرة بمرافق فندقية — الشاطئ"><span class="badge">قيد الإنشاء</span></div><div class="card-body"><h3><a href="/p/shati/" data-open="shati">شقق فاخرة بمرافق فندقية — الشاطئ</a></h3><div class="loc"><svg><use href="#i-pin"></use></svg>جدة — حي الشاطئ</div><div class="specs"><span>📐 70 – 200 م²</span><span>🛏 1 – 4 غرف</span><span class="cnt">7 نماذج متاحة</span></div><div><div class="price">تبدأ من 770,000 ريال</div></div><div class="card-actions"><a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="shati" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%B4%D9%82%D9%82%20%D9%81%D8%A7%D8%AE%D8%B1%D8%A9%20%D8%A8%D9%85%D8%B1%D8%A7%D9%81%D9%82%20%D9%81%D9%86%D8%AF%D9%82%D9%8A%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B7%D8%A6%20(%D8%AC%D8%AF%D8%A9)"><svg><use href="#i-wa"></use></svg>اطلب التفاصيل</a><a class="btn btn-outline" href="/p/shati/" data-open="shati">الوحدات</a></div></div></article><article class="card"><div class="card-img" data-open="darb-alharamain"><img loading="lazy" src="assets/p-darb.jpg" alt="شقق من غرفة إلى 4 غرف بنظام الدفعات — درب الحرمين"><span class="badge">قيد الإنشاء</span></div><div class="card-body"><h3><a href="/p/darb-alharamain/" data-open="darb-alharamain">شقق من غرفة إلى 4 غرف بنظام الدفعات — درب الحرمين</a></h3><div class="loc"><svg><use href="#i-pin"></use></svg>جدة — درب الحرمين</div><div class="specs"><span>📐 70 – 246 م²</span><span>🛏 1 – 4 غرف</span><span class="cnt">11 نموذج متاح</span></div><div><div class="price">تبدأ من 280,000 ريال</div></div><div class="card-actions"><a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="darb-alharamain" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%B4%D9%82%D9%82%20%D9%85%D9%86%20%D8%BA%D8%B1%D9%81%D8%A9%20%D8%A5%D9%84%D9%89%204%20%D8%BA%D8%B1%D9%81%20%D8%A8%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%D8%A7%D8%AA%20%E2%80%94%20%D8%AF%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AD%D8%B1%D9%85%D9%8A%D9%86%20(%D8%AC%D8%AF%D8%A9)"><svg><use href="#i-wa"></use></svg>اطلب التفاصيل</a><a class="btn btn-outline" href="/p/darb-alharamain/" data-open="darb-alharamain">الوحدات</a></div></div></article><article class="card"><div class="card-img" data-open="naeem"><img loading="lazy" src="assets/p-naeem.jpg" alt="شقق 4 غرف أمامية بإطلالة بانورامية — النعيم"><span class="badge">متاح للحجز</span></div><div class="card-body"><h3><a href="/p/naeem/" data-open="naeem">شقق 4 غرف أمامية بإطلالة بانورامية — النعيم</a></h3><div class="loc"><svg><use href="#i-pin"></use></svg>جدة — حي النعيم</div><div class="specs"><span>📐 141 م²</span><span>🛏 4 غرف</span><span class="cnt">وحدتان متاحتان</span></div><div><div class="price">تبدأ من 820,000 ريال</div></div><div class="card-actions"><a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="naeem" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%B4%D9%82%D9%82%204%20%D8%BA%D8%B1%D9%81%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%D8%A9%20%D8%A8%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%A8%D8%A7%D9%86%D9%88%D8%B1%D8%A7%D9%85%D9%8A%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D9%86%D8%B9%D9%8A%D9%85%20(%D8%AC%D8%AF%D8%A9)"><svg><use href="#i-wa"></use></svg>اطلب التفاصيل</a><a class="btn btn-outline" href="/p/naeem/" data-open="naeem">الوحدات</a></div></div></article><article class="card"><div class="card-img" data-open="salamah"><img loading="lazy" src="assets/p-salamah.jpg" alt="روفات 4 غرف مع سطح خاص — السلامة"><span class="badge hot">عرض خاص</span></div><div class="card-body"><h3><a href="/p/salamah/" data-open="salamah">روفات 4 غرف مع سطح خاص — السلامة</a></h3><div class="loc"><svg><use href="#i-pin"></use></svg>جدة — حي السلامة</div><div class="specs"><span>📐 230 م²</span><span>🛏 4 غرف</span><span class="cnt">1 نماذج متاحة</span></div><div><div class="price">999,000 ريال</div></div><div class="card-actions"><a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="salamah" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%B1%D9%88%D9%81%D8%A7%D8%AA%204%20%D8%BA%D8%B1%D9%81%20%D9%85%D8%B9%20%D8%B3%D8%B7%D8%AD%20%D8%AE%D8%A7%D8%B5%20%E2%80%94%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9%20(%D8%AC%D8%AF%D8%A9)"><svg><use href="#i-wa"></use></svg>اطلب التفاصيل</a><a class="btn btn-outline" href="/p/salamah/" data-open="salamah">الوحدات</a></div></div></article><article class="card"><div class="card-img" data-open="compound"><img loading="lazy" src="assets/p-compound.jpg" alt="كمباوند سكني — شقق وملاحق بأسطح خاصة"><span class="badge">متاح للحجز</span></div><div class="card-body"><h3><a href="/p/compound/" data-open="compound">كمباوند سكني — شقق وملاحق بأسطح خاصة</a></h3><div class="loc"><svg><use href="#i-pin"></use></svg>جدة — الموسى فيو</div><div class="specs"><span>📐 122.93 – 176.99 م²</span><span>🛏 3 – 5 غرف</span><span class="cnt">36 نموذج متاح</span></div><div><div class="price">تبدأ من 486,887 ريال</div></div><div class="card-actions"><a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="compound" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D9%83%D9%85%D8%A8%D8%A7%D9%88%D9%86%D8%AF%20%D8%B3%D9%83%D9%86%D9%8A%20%E2%80%94%20%D8%B4%D9%82%D9%82%20%D9%88%D9%85%D9%84%D8%A7%D8%AD%D9%82%20%D8%A8%D8%A3%D8%B3%D8%B7%D8%AD%20%D8%AE%D8%A7%D8%B5%D8%A9%20(%D8%AC%D8%AF%D8%A9)"><svg><use href="#i-wa"></use></svg>اطلب التفاصيل</a><a class="btn btn-outline" href="/p/compound/" data-open="compound">الوحدات</a></div></div></article><article class="card"><div class="card-img" data-open="nahda-a"><img loading="lazy" src="assets/p-nahda-a.jpg" alt="مجمع بلوبي فندقي ونادي رياضي — النهضة"><span class="badge hot">عرض خاص</span></div><div class="card-body"><h3><a href="/p/nahda-a/" data-open="nahda-a">مجمع بلوبي فندقي ونادي رياضي — النهضة</a></h3><div class="loc"><svg><use href="#i-pin"></use></svg>جدة — حي النهضة</div><div class="specs"><span>📐 120 – 136 م²</span><span>🛏 3 – 4 غرف</span><span class="cnt">11 وحدة متاحة</span></div><div><div class="price">تبدأ من 792,000 ريال</div></div><div class="card-actions"><a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="nahda-a" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D9%85%D8%AC%D9%85%D8%B9%20%D8%A8%D9%84%D9%88%D8%A8%D9%8A%20%D9%81%D9%86%D8%AF%D9%82%D9%8A%20%D9%88%D9%86%D8%A7%D8%AF%D9%8A%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D9%86%D9%87%D8%B6%D8%A9%20(%D8%AC%D8%AF%D8%A9)"><svg><use href="#i-wa"></use></svg>اطلب التفاصيل</a><a class="btn btn-outline" href="/p/nahda-a/" data-open="nahda-a">الوحدات</a></div></div></article><article class="card"><div class="card-img" data-open="nahda-b"><img loading="lazy" src="assets/p-nahda-b.jpg" alt="شقة 5 غرف بسعر مخفّض — النهضة"><span class="badge hot">آخر وحدة</span></div><div class="card-body"><h3><a href="/p/nahda-b/" data-open="nahda-b">شقة 5 غرف بسعر مخفّض — النهضة</a></h3><div class="loc"><svg><use href="#i-pin"></use></svg>جدة — حي النهضة</div><div class="specs"><span>📐 157 م²</span><span>🛏 5 غرف</span><span class="cnt">وحدة واحدة متاحة</span></div><div><div class="price">880,000 ريال</div></div><div class="card-actions"><a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="nahda-b" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%B4%D9%82%D8%A9%205%20%D8%BA%D8%B1%D9%81%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D9%85%D8%AE%D9%81%D9%91%D8%B6%20%E2%80%94%20%D8%A7%D9%84%D9%86%D9%87%D8%B6%D8%A9%20(%D8%AC%D8%AF%D8%A9)"><svg><use href="#i-wa"></use></svg>اطلب التفاصيل</a><a class="btn btn-outline" href="/p/nahda-b/" data-open="nahda-b">الوحدات</a></div></div></article><article class="card"><div class="card-img" data-open="nuzha"><img loading="lazy" src="assets/p-nuzha.jpg" alt="شقة 5 غرف جاهزة — النزهة"><span class="badge hot">آخر وحدة</span></div><div class="card-body"><h3><a href="/p/nuzha/" data-open="nuzha">شقة 5 غرف جاهزة — النزهة</a></h3><div class="loc"><svg><use href="#i-pin"></use></svg>جدة — حي النزهة</div><div class="specs"><span>📐 165 م²</span><span>🛏 5 غرف</span><span class="cnt">وحدة واحدة متاحة</span></div><div><div class="price">630,000 ريال</div></div><div class="card-actions"><a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="nuzha" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%B4%D9%82%D8%A9%205%20%D8%BA%D8%B1%D9%81%20%D8%AC%D8%A7%D9%87%D8%B2%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D9%86%D8%B2%D9%87%D8%A9%20(%D8%AC%D8%AF%D8%A9)"><svg><use href="#i-wa"></use></svg>اطلب التفاصيل</a><a class="btn btn-outline" href="/p/nuzha/" data-open="nuzha">الوحدات</a></div></div></article><article class="card"><div class="card-img" data-open="khalidiyah"><img loading="lazy" src="assets/p-khalidiyah.jpg" alt="شقق بإطلالات لاند سكيب — الخالدية"><span class="badge">قيد الإنشاء</span></div><div class="card-body"><h3><a href="/p/khalidiyah/" data-open="khalidiyah">شقق بإطلالات لاند سكيب — الخالدية</a></h3><div class="loc"><svg><use href="#i-pin"></use></svg>جدة — حي الخالدية</div><div class="specs"><span>📐 111 – 157 م²</span><span>🛏 2 – 3 غرف</span><span class="cnt">15 وحدة متاحة</span></div><div><div class="price">تبدأ من 865,000 ريال</div></div><div class="card-actions"><a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="khalidiyah" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%B4%D9%82%D9%82%20%D8%A8%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A7%D8%AA%20%D9%84%D8%A7%D9%86%D8%AF%20%D8%B3%D9%83%D9%8A%D8%A8%20%E2%80%94%20%D8%A7%D9%84%D8%AE%D8%A7%D9%84%D8%AF%D9%8A%D8%A9%20(%D8%AC%D8%AF%D8%A9)"><svg><use href="#i-wa"></use></svg>اطلب التفاصيل</a><a class="btn btn-outline" href="/p/khalidiyah/" data-open="khalidiyah">الوحدات</a></div></div></article><article class="card"><div class="card-img" data-open="mohammadiyah"><img loading="lazy" src="assets/p-mohammadiyah.jpg" alt="شقق 4 غرف — المحمدية"><span class="badge">قيد الإنشاء</span></div><div class="card-body"><h3><a href="/p/mohammadiyah/" data-open="mohammadiyah">شقق 4 غرف — المحمدية</a></h3><div class="loc"><svg><use href="#i-pin"></use></svg>جدة — حي المحمدية</div><div class="specs"><span>📐 146 م²</span><span>🛏 4 غرف</span><span class="cnt">وحدتان متاحتان</span></div><div><div class="price">تبدأ من 950,000 ريال</div></div><div class="card-actions"><a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="mohammadiyah" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%B4%D9%82%D9%82%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A7%D9%84%D9%85%D8%AD%D9%85%D8%AF%D9%8A%D8%A9%20(%D8%AC%D8%AF%D8%A9)"><svg><use href="#i-wa"></use></svg>اطلب التفاصيل</a><a class="btn btn-outline" href="/p/mohammadiyah/" data-open="mohammadiyah">الوحدات</a></div></div></article><!--/pre--></div>
   </div>
 </section>
 
@@ -652,10 +658,10 @@ window.SITE = {
       <div class="social" data-social></div>
     </div>
     <div class="bottom">
-      <span>© <span id="year"></span> شركة <span data-brand></span> — جميع الحقوق محفوظة</span>
-      <span data-fal></span>
-      <a data-email dir="ltr"></a>
-      <a data-phone dir="ltr"></a>
+      <span>© <span id="year"></span> شركة <span data-brand>روافد النماء</span> — جميع الحقوق محفوظة</span>
+      <span data-fal>رخصة فال: 1200042640</span>
+      <a data-email dir="ltr">Info@rawafidalnamaa.com</a>
+      <a data-phone dir="ltr">0557399815</a>
     </div>
   </div>
 </footer>
@@ -826,7 +832,7 @@ window.SITE = {
         '<div class="card-img" data-open="' + p.id + '">' + imgHtml(p) +
           '<span class="badge' + (hot ? " hot" : "") + '">' + esc(badge) + '</span></div>' +
         '<div class="card-body">' +
-          '<h3>' + esc(p.name) + '</h3>' +
+          '<h3><a href="/p/' + p.id + '/" data-open="' + p.id + '">' + esc(p.name) + '</a></h3>' +
           '<div class="loc"><svg><use href="#i-pin"/></svg>' + esc(p.city) + ' — ' + esc(p.district) + '</div>' +
           '<div class="specs"><span>📐 ' + esc(p.area) + '</span>' + (p.rooms ? '<span>🛏 ' + esc(p.rooms) + '</span>' : '') + (n ? '<span class="cnt">' + (p.models ? n + (n < 11 ? ' نماذج متاحة' : ' نموذج متاح') : n === 1 ? 'وحدة واحدة متاحة' : n === 2 ? 'وحدتان متاحتان' : n + (n < 11 ? ' وحدات متاحة' : ' وحدة متاحة')) + '</span>' : '') + '</div>' +
           (wide && p.highlights ? '<ul class="hl">' + p.highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join("") + '</ul>' : '') +
@@ -834,7 +840,7 @@ window.SITE = {
           '<div><div class="price">' + esc(p.price) + '</div>' + '' + '</div>' +
           '<div class="card-actions">' +
             '<a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="' + p.id + '" href="' + waLink("السلام عليكم، أبي تفاصيل مشروع: " + p.name + " (" + p.city + ")") + '"><svg><use href="#i-wa"/></svg>اطلب التفاصيل</a>' +
-            '<button class="btn btn-outline" data-open="' + p.id + '">' + (n ? 'الوحدات' : 'عرض') + '</button>' +
+            '<a class="btn btn-outline" href="/p/' + p.id + '/" data-open="' + p.id + '">' + (n ? 'الوحدات' : 'عرض') + '</a>' +
           '</div>' +
         '</div></article>';
     }).join("") : '<p class="empty">لا توجد مشاريع بهذا الفلتر حالياً</p>';
@@ -844,7 +850,8 @@ window.SITE = {
 
   document.addEventListener("click", function (e) {
     var o = e.target.closest("[data-open]");
-    if (o) { openModal(byId(o.dataset.open)); return; }
+    if (o && o.href && (e.ctrlKey || e.metaKey || e.shiftKey)) return;   // فتح صفحة المشروع في تبويب جديد
+    if (o) { e.preventDefault(); openModal(byId(o.dataset.open)); return; }
     var w = e.target.closest("[data-wa-project]");
     if (w) { var p = byId(w.dataset.waProject); track("Contact", projectProps(p)); }
   });

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://projects.rawafidalnamaa.com/sitemap.xml
