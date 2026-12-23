@@ -675,7 +675,7 @@ window.SITE = {
     <div id="mImgWrap" class="m-img"></div>
     <div id="mGal" class="m-gal"></div>
     <div class="modal-content">
-      <a class="back-all" href="../../#projects">→ شوف كل مشاريعنا</a>
+      <a class="back-all" href="../../#projects">→ شوف كل المشاريع المتاحة</a>
       <h3 id="mName"></h3>
       <div class="loc"><svg><use href="#i-pin"/></svg><span id="mLoc"></span></div>
       <div class="modal-specs">
@@ -758,7 +758,7 @@ window.SITE = {
 
   /* --- أزرار الواتساب العامة --- */
   $$("[data-wa]").forEach(function (el) {
-    el.href = waLink("السلام عليكم، أبي أستفسر عن مشاريعكم العقارية");
+    el.href = waLink("السلام عليكم، أدور عقار في جدة وأبي أعرف المتاح عندكم");
     el.target = "_blank"; el.rel = "noopener";
     el.addEventListener("click", function () { track("Contact", { description: el.dataset.source || "واتساب" }); });
   });
