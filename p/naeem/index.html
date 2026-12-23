@@ -758,7 +758,7 @@ window.SITE = {
 
   /* --- أزرار الواتساب العامة --- */
   $$("[data-wa]").forEach(function (el) {
-    el.href = waLink("السلام عليكم، أبي أستفسر عن مشاريعكم العقارية");
+    el.href = waLink("السلام عليكم، أدور عقار في جدة وأبي أعرف المتاح عندكم");
     el.target = "_blank"; el.rel = "noopener";
     el.addEventListener("click", function () { track("Contact", { description: el.dataset.source || "واتساب" }); });
   });
