@@ -18,7 +18,7 @@ function projectPage(home, p, site) {
   const desc = attr([p.price, p.seo || (p.features || []).slice(0, 4).join("، ")].filter(Boolean).join(" — "));
   let h = home;
   h = sub(h, /<!--pre-->[\s\S]*?<!--\/pre-->/, "");
-  h = sub(h, /<title>[^<]*<\/title>/, `<title>${title}</title>`);
+  h = sub(h, /<title>[^<]*<\/title>/, `<title>${p.seoTitle ? attr(`${p.seoTitle} | ${site.brand}`) : title}</title>`);
   h = sub(h, /(<meta name="description" content=")[^"]*/, (_, a) => a + desc);
   h = sub(h, /(<meta property="og:title" content=")[^"]*/, (_, a) => a + title);
   h = sub(h, /(<meta property="og:description" content=")[^"]*/, (_, a) => a + desc);
