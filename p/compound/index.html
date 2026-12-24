@@ -32,6 +32,10 @@ window.SITE = {
   // معرّف بيكسل تيك توك (من TikTok Ads Manager ← Assets ← Events ← Web Events)
   tiktokPixelId: "DCGRK0RC77UFEI51KK4G",
 
+  // معرّف Google Analytics (عدد الزيارات) — اتركه فاضي "" لإيقافه
+  // لا تضفه لصفحة الحجز book/ أو صفحات العملاء o/: روابطها فيها أسماء عملاء
+  analyticsId: "G-HEN0TP0PWH",
+
   // رقم الواتساب بالصيغة الدولية بدون + أو أصفار بالبداية (مثال: 9665XXXXXXXX)
   whatsapp: "966557399815",
   phone: "0557399815",
@@ -288,6 +292,22 @@ window.SITE = {
 })();
 </script>
 <!-- End TikTok Pixel -->
+
+<!-- Google Analytics -->
+<script>
+(function () {
+  var S = window.SITE, id = S.analyticsId;
+  if (!id || location.origin !== S.siteUrl) return;          // يعمل على الموقع المباشر فقط
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", id);
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+  document.head.appendChild(s);
+})();
+</script>
+<!-- End Google Analytics -->
 
 <style>
   :root{
@@ -741,7 +761,18 @@ window.SITE = {
   }
 
   /* --- أحداث بيكسل تيك توك --- */
-  function track(event, props) { try { ttq.track(event, props || {}); } catch (e) {} }
+  function track(event, props) {
+    props = props || {};
+    try { ttq.track(event, props); } catch (e) {}
+    try { trackGA(event, props); } catch (e) {}
+  }
+  /* --- نفس الأحداث في Google Analytics (بدون أي بيانات عميل) --- */
+  function trackGA(event, props) {
+    if (!window.gtag) return;
+    var c = (props.contents || [])[0] || {}, pid = c.content_id || props.content_id || S.focus || "";
+    var name = { Contact: "whatsapp_click", ViewContent: byId(pid) ? "view_project" : "view_media", ClickButton: "button_click", SubmitForm: "generate_lead" }[event];
+    if (name) gtag("event", name, { project_id: pid, project_name: c.content_name || "", label: props.description || props.content_name || "" });
+  }
   function projectProps(p) {
     return { contents: [{ content_id: p.id, content_type: "product", content_name: p.name, content_category: p.type }], content_type: "product" };
   }
