@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://projects.rawafidalnamaa.com/</loc></url>
-  <url><loc>https://projects.rawafidalnamaa.com/p/rehab/</loc></url>
-  <url><loc>https://projects.rawafidalnamaa.com/p/hamra/</loc></url>
-  <url><loc>https://projects.rawafidalnamaa.com/p/shati/</loc></url>
-  <url><loc>https://projects.rawafidalnamaa.com/p/darb-alharamain/</loc></url>
-  <url><loc>https://projects.rawafidalnamaa.com/p/naeem/</loc></url>
-  <url><loc>https://projects.rawafidalnamaa.com/p/salamah/</loc></url>
-  <url><loc>https://projects.rawafidalnamaa.com/p/compound/</loc></url>
-  <url><loc>https://projects.rawafidalnamaa.com/p/nahda-a/</loc></url>
-  <url><loc>https://projects.rawafidalnamaa.com/p/nahda-b/</loc></url>
-  <url><loc>https://projects.rawafidalnamaa.com/p/nuzha/</loc></url>
-  <url><loc>https://projects.rawafidalnamaa.com/p/khalidiyah/</loc></url>
-  <url><loc>https://projects.rawafidalnamaa.com/p/mohammadiyah/</loc></url>
+  <url><loc>https://projects.rawafidalnamaa.com/p/rehab/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-rehab.jpg</image:loc></image:image></url>
+  <url><loc>https://projects.rawafidalnamaa.com/p/hamra/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-hamra.jpg</image:loc></image:image></url>
+  <url><loc>https://projects.rawafidalnamaa.com/p/shati/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-shati.jpg</image:loc></image:image></url>
+  <url><loc>https://projects.rawafidalnamaa.com/p/darb-alharamain/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-darb.jpg</image:loc></image:image></url>
+  <url><loc>https://projects.rawafidalnamaa.com/p/naeem/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-naeem.jpg</image:loc></image:image></url>
+  <url><loc>https://projects.rawafidalnamaa.com/p/salamah/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-salamah.jpg</image:loc></image:image></url>
+  <url><loc>https://projects.rawafidalnamaa.com/p/compound/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-compound.jpg</image:loc></image:image></url>
+  <url><loc>https://projects.rawafidalnamaa.com/p/nahda-a/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-nahda-a.jpg</image:loc></image:image></url>
+  <url><loc>https://projects.rawafidalnamaa.com/p/nahda-b/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-nahda-b.jpg</image:loc></image:image></url>
+  <url><loc>https://projects.rawafidalnamaa.com/p/nuzha/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-nuzha.jpg</image:loc></image:image></url>
+  <url><loc>https://projects.rawafidalnamaa.com/p/khalidiyah/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-khalidiyah.jpg</image:loc></image:image></url>
+  <url><loc>https://projects.rawafidalnamaa.com/p/mohammadiyah/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-mohammadiyah.jpg</image:loc></image:image></url>
   <url><loc>https://projects.rawafidalnamaa.com/book/</loc></url>
 </urlset>
