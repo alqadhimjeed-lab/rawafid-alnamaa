@@ -53,6 +53,11 @@ window.SITE = {
   falLicense: "1200042640",
   email: "Info@rawafidalnamaa.com",
 
+  // بنرات العروض: شريط أعلى كل الصفحات + قسم العروض في الرئيسية + شارة على المشروع المميز
+  // until: آخر يوم للعرض (تختفي البنرات تلقائياً بعده، والأسعار تبقى كما هي) — title فاضي "" لإيقافها
+  // project: المشروع صاحب البنر الكبير. وتحته تظهر تلقائياً المشاريع اللي فيها op (سعر قبل الخصم)
+  offer: { title: "عروض نهاية العام", until: "2026-12-31", project: "hamra" },
+
   // المشاريع — أضف/احذف/عدّل بحرية (الحقول الفاضية ما تظهر)
   // seoTitle: عنوان الصفحة في قوقل (اختياري — بدونه يُستخدم اسم المشروع)
   // models: true = القائمة نماذج (أنواع وحدات) مو وحدات فردية
@@ -85,13 +90,12 @@ window.SITE = {
       image: "../../assets/p-hamra.jpg",
       features: ["شقق من غرفتين إلى 3 غرف", "بنتهاوس 210 م²", "روفات مع سطح خاص", "خيارات مساحات متعددة"],
       units: [
-        {"t": "شقة", "a": 98, "r": 2, "f": "", "p": 690000},
-        {"t": "شقة", "a": 120, "r": 2, "f": "", "p": 780000, "pmax": 800000},
-        {"t": "شقة", "a": 145, "r": 3, "f": "", "p": 920000, "pmax": 940000},
-        {"t": "شقة", "a": 150, "r": 3, "f": "", "p": 930000, "pmax": 950000},
-        {"t": "بنتهاوس", "a": 210, "f": "", "p": 1570000, "pmax": 1620000},
-        {"t": "روف", "a": 256, "r": 5, "f": "", "p": 2200000, "note": "مع السطح", "g": "../../assets/hamra-roof/", "gn": 14},
-        {"t": "روف", "a": 300, "r": 6, "f": "", "p": 2400000, "note": "مع السطح"}
+        {"t": "شقة", "a": 98, "r": 2, "f": "", "p": 620000},
+        {"t": "شقة", "a": 120, "r": 2, "f": "", "p": 720000, "pmax": 740000},
+        {"t": "شقة", "a": 150, "r": 3, "f": "", "p": 870000, "pmax": 890000},
+        {"t": "بنتهاوس", "a": 210, "f": "", "p": 1520000, "pmax": 1570000},
+        {"t": "روف", "a": 253, "r": 5, "f": "", "p": 1850000, "note": "مع السطح", "g": "../../assets/hamra-roof/", "gn": 14},
+        {"t": "روف", "a": 300, "r": 6, "f": "", "p": 2100000, "note": "مع السطح"}
       ]
     },
     {
@@ -412,6 +416,34 @@ window.SITE = {
   .plan figcaption{font-size:.88rem;color:var(--muted);text-align:center}
   .empty{text-align:center;color:var(--muted);padding:40px;grid-column:1/-1}
 
+  /* عروض الموسم */
+  [hidden]{display:none!important}
+  .promo-bar{display:block;background:#a83d29;color:#fff;text-align:center;padding:9px 16px;font-size:.95rem;font-weight:500;line-height:1.5}
+  .promo-bar b{font-weight:700}
+  .promo-bar u{text-underline-offset:4px;white-space:nowrap;margin-inline-start:8px}
+  #offers{padding:56px 0 0;scroll-margin-top:36px}
+  .promo{display:grid;grid-template-columns:1.25fr 1fr;background:var(--deep);color:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .promo-body{padding:40px;display:grid;gap:18px;align-content:center}
+  .promo-tag{background:#a83d29;color:#fff;font-weight:600;font-size:.9rem;border-radius:999px;padding:4px 16px;width:fit-content}
+  .promo h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.35}
+  .promo-rows{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+  .promo-rows li{display:grid;padding:10px 0;border-top:1px solid rgba(255,255,255,.16)}
+  .promo-rows span{font-size:.9rem;color:rgba(255,255,255,.78)}
+  .promo-rows b{font-size:1.15rem;color:var(--gold)}
+  .promo-img{position:relative;min-height:380px;cursor:pointer}
+  .promo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .deals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+  .deal{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+  .deal span{font-size:.9rem;color:var(--muted);line-height:1.5}
+  .deal strong{color:var(--brand);line-height:1.5;flex:1}
+  .deal s{color:var(--muted);font-size:.85rem}
+  .deal b{color:#a83d29;font-size:1.1rem}
+  .m-promo{background:#a83d29;color:#fff;border-radius:12px;padding:12px 16px;font-weight:600}
+  body.focus #offers{display:none}
+  @media(max-width:960px){.deals{grid-template-columns:1fr 1fr}}
+  @media(max-width:860px){#offers{padding-top:36px;scroll-margin-top:50px}.promo{grid-template-columns:1fr}.promo-img{order:-1;min-height:240px}.promo-body{padding:24px 20px}}
+  @media(max-width:560px){.promo-rows{gap:0 16px}.promo-rows b{font-size:1rem}.promo .btn{width:100%}.deal{padding:14px}}
+
   /* Services */
   .services{padding-bottom:40px}
   .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
@@ -548,6 +580,7 @@ window.SITE = {
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></symbol>
 </svg>
 
+<a class="promo-bar" id="promoBar" href="../../#offers" hidden></a>
 <header>
   <div class="wrap nav">
     <a href="../../" class="logo"><img src="../../assets/logo.png" alt="روافد النماء" width="88" height="46"></a>
@@ -575,6 +608,7 @@ window.SITE = {
         <div><b id="mRooms">4 غرف</b><span>الغرف</span></div>
         <div><b id="mStatus">جاهز للسكن</b><span>الحالة</span></div>
       </div>
+      <div class="m-promo" id="mPromo" hidden="">عروض نهاية العام</div>
       <div class="price" id="mPrice">تبدأ من 660,000 ريال</div>
       <div class="m-pnote" id="mPNote">💬 الأسعار المعروضة <b>استرشادية</b> وتختلف حسب الدور والإطلالة وتوفّر الوحدة. تواصل معنا لمعرفة <b>السعر النهائي</b> وآخر العروض والخصومات المتاحة.</div>
       <div id="mUnitsWrap" class="units-wrap"><b id="mUnitsTitle" style="color:var(--brand)">النماذج المتاحة (9)</b><div id="mUnits" class="units"><div class="unit"><div class="u-info"><b>شقة أمامية على شارعين</b><span>160 م² · 4 غرف · زاوية</span><span class="u-tags"><i>📷 صور حقيقية لشقة أمامية</i></span><button type="button" class="u-plan" data-plan="0">📐 شوف المخطط</button><div class="u-gal"><button type="button" data-gal="0" data-k="1" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t01.jpg" alt=""></button><button type="button" data-gal="0" data-k="2" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t02.jpg" alt=""></button><button type="button" data-gal="0" data-k="3" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t03.jpg" alt=""></button><button type="button" data-gal="0" data-k="4" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t04.jpg" alt=""><span class="more" dir="ltr">+4</span></button></div></div><div class="u-price"><small>سعر استرشادي</small><b>750,000 ريال</b></div><a class="btn btn-wa u-wa" target="_blank" rel="noopener" data-unit="0" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%88%D8%AD%D8%AF%D8%A9%20%D9%81%D9%8A%3A%20%D8%B4%D9%82%D9%82%20%D9%88%D9%85%D9%84%D8%A7%D8%AD%D9%82%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A5%D9%81%D8%B1%D8%A7%D8%BA%20%D9%81%D9%88%D8%B1%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B1%D8%AD%D8%A7%D8%A8%0A%D8%B4%D9%82%D8%A9%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%B4%D8%A7%D8%B1%D8%B9%D9%8A%D9%86%20%E2%80%94%20160%20%D9%85%C2%B2%20%E2%80%94%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%B2%D8%A7%D9%88%D9%8A%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%88%D8%B6%3A%20750%2C000%20%D8%B1%D9%8A%D8%A7%D9%84" aria-label="اسأل عن هذه الوحدة"><svg><use href="#i-wa"></use></svg><span>اسأل</span></a></div><div class="unit"><div class="u-info"><b>شقة أمامية</b><span>161 م² · 4 غرف · أمامية</span><span class="u-tags"><i>📷 صور حقيقية لشقة أمامية</i></span><button type="button" class="u-plan" data-plan="1">📐 شوف المخطط</button><div class="u-gal"><button type="button" data-gal="1" data-k="1" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t01.jpg" alt=""></button><button type="button" data-gal="1" data-k="2" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t02.jpg" alt=""></button><button type="button" data-gal="1" data-k="3" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t03.jpg" alt=""></button><button type="button" data-gal="1" data-k="4" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t04.jpg" alt=""><span class="more" dir="ltr">+4</span></button></div></div><div class="u-price"><small>سعر استرشادي</small><b>725,000 ريال</b></div><a class="btn btn-wa u-wa" target="_blank" rel="noopener" data-unit="1" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%88%D8%AD%D8%AF%D8%A9%20%D9%81%D9%8A%3A%20%D8%B4%D9%82%D9%82%20%D9%88%D9%85%D9%84%D8%A7%D8%AD%D9%82%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A5%D9%81%D8%B1%D8%A7%D8%BA%20%D9%81%D9%88%D8%B1%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B1%D8%AD%D8%A7%D8%A8%0A%D8%B4%D9%82%D8%A9%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%D8%A9%20%E2%80%94%20161%20%D9%85%C2%B2%20%E2%80%94%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%88%D8%B6%3A%20725%2C000%20%D8%B1%D9%8A%D8%A7%D9%84" aria-label="اسأل عن هذه الوحدة"><svg><use href="#i-wa"></use></svg><span>اسأل</span></a></div><div class="unit"><div class="u-info"><b>شقة أمامية</b><span>167 م² · 4 غرف · أمامية</span><span class="u-tags"><i>📷 صور حقيقية لشقة أمامية</i></span><button type="button" class="u-plan" data-plan="2">📐 شوف المخطط</button><div class="u-gal"><button type="button" data-gal="2" data-k="1" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t01.jpg" alt=""></button><button type="button" data-gal="2" data-k="2" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t02.jpg" alt=""></button><button type="button" data-gal="2" data-k="3" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t03.jpg" alt=""></button><button type="button" data-gal="2" data-k="4" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t04.jpg" alt=""><span class="more" dir="ltr">+4</span></button></div></div><div class="u-price"><small>سعر استرشادي</small><b>725,000 ريال</b></div><a class="btn btn-wa u-wa" target="_blank" rel="noopener" data-unit="2" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%88%D8%AD%D8%AF%D8%A9%20%D9%81%D9%8A%3A%20%D8%B4%D9%82%D9%82%20%D9%88%D9%85%D9%84%D8%A7%D8%AD%D9%82%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A5%D9%81%D8%B1%D8%A7%D8%BA%20%D9%81%D9%88%D8%B1%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B1%D8%AD%D8%A7%D8%A8%0A%D8%B4%D9%82%D8%A9%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%D8%A9%20%E2%80%94%20167%20%D9%85%C2%B2%20%E2%80%94%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%88%D8%B6%3A%20725%2C000%20%D8%B1%D9%8A%D8%A7%D9%84" aria-label="اسأل عن هذه الوحدة"><svg><use href="#i-wa"></use></svg><span>اسأل</span></a></div><div class="unit"><div class="u-info"><b>شقة أمامية</b><span>142 م² · 4 غرف · أمامية</span><span class="u-tags"><i>📷 صور حقيقية لشقة أمامية</i></span><button type="button" class="u-plan" data-plan="3">📐 شوف المخطط</button><div class="u-gal"><button type="button" data-gal="3" data-k="1" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t01.jpg" alt=""></button><button type="button" data-gal="3" data-k="2" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t02.jpg" alt=""></button><button type="button" data-gal="3" data-k="3" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t03.jpg" alt=""></button><button type="button" data-gal="3" data-k="4" aria-label="عرض الصور"><img loading="lazy" src="../../assets/rehab-real/t04.jpg" alt=""><span class="more" dir="ltr">+4</span></button></div></div><div class="u-price"><small>سعر استرشادي</small><b>700,000 ريال</b></div><a class="btn btn-wa u-wa" target="_blank" rel="noopener" data-unit="3" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%88%D8%AD%D8%AF%D8%A9%20%D9%81%D9%8A%3A%20%D8%B4%D9%82%D9%82%20%D9%88%D9%85%D9%84%D8%A7%D8%AD%D9%82%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A5%D9%81%D8%B1%D8%A7%D8%BA%20%D9%81%D9%88%D8%B1%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B1%D8%AD%D8%A7%D8%A8%0A%D8%B4%D9%82%D8%A9%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%D8%A9%20%E2%80%94%20142%20%D9%85%C2%B2%20%E2%80%94%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%88%D8%B6%3A%20700%2C000%20%D8%B1%D9%8A%D8%A7%D9%84" aria-label="اسأل عن هذه الوحدة"><svg><use href="#i-wa"></use></svg><span>اسأل</span></a></div><div class="unit"><div class="u-info"><b>شقة داخلية</b><span>142 م² · 4 غرف · داخلية</span><button type="button" class="u-plan" data-plan="4">📐 شوف المخطط</button></div><div class="u-price"><small>سعر استرشادي</small><b>660,000 ريال</b></div><a class="btn btn-wa u-wa" target="_blank" rel="noopener" data-unit="4" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%88%D8%AD%D8%AF%D8%A9%20%D9%81%D9%8A%3A%20%D8%B4%D9%82%D9%82%20%D9%88%D9%85%D9%84%D8%A7%D8%AD%D9%82%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A5%D9%81%D8%B1%D8%A7%D8%BA%20%D9%81%D9%88%D8%B1%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B1%D8%AD%D8%A7%D8%A8%0A%D8%B4%D9%82%D8%A9%20%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%20%E2%80%94%20142%20%D9%85%C2%B2%20%E2%80%94%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%88%D8%B6%3A%20660%2C000%20%D8%B1%D9%8A%D8%A7%D9%84" aria-label="اسأل عن هذه الوحدة"><svg><use href="#i-wa"></use></svg><span>اسأل</span></a></div><div class="unit"><div class="u-info"><b>ملحق على شارعين</b><span>186 م² · 4 غرف · زاوية</span><span class="u-tags"><i>+ سطح خاص 103 م²</i></span><button type="button" class="u-plan" data-plan="5">📐 شوف المخطط</button></div><div class="u-price"><small>سعر استرشادي</small><b>1,190,000 ريال</b></div><a class="btn btn-wa u-wa" target="_blank" rel="noopener" data-unit="5" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%88%D8%AD%D8%AF%D8%A9%20%D9%81%D9%8A%3A%20%D8%B4%D9%82%D9%82%20%D9%88%D9%85%D9%84%D8%A7%D8%AD%D9%82%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A5%D9%81%D8%B1%D8%A7%D8%BA%20%D9%81%D9%88%D8%B1%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B1%D8%AD%D8%A7%D8%A8%0A%D9%85%D9%84%D8%AD%D9%82%20%D8%B9%D9%84%D9%89%20%D8%B4%D8%A7%D8%B1%D8%B9%D9%8A%D9%86%20%E2%80%94%20186%20%D9%85%C2%B2%20%E2%80%94%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%B2%D8%A7%D9%88%D9%8A%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%88%D8%B6%3A%201%2C190%2C000%20%D8%B1%D9%8A%D8%A7%D9%84" aria-label="اسأل عن هذه الوحدة"><svg><use href="#i-wa"></use></svg><span>اسأل</span></a></div><div class="unit"><div class="u-info"><b>ملحق أمامي</b><span>186 م² · 4 غرف · أمامي</span><span class="u-tags"><i>+ سطح خاص 105 م²</i></span><button type="button" class="u-plan" data-plan="6">📐 شوف المخطط</button></div><div class="u-price"><small>سعر استرشادي</small><b>1,140,000 ريال</b></div><a class="btn btn-wa u-wa" target="_blank" rel="noopener" data-unit="6" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%88%D8%AD%D8%AF%D8%A9%20%D9%81%D9%8A%3A%20%D8%B4%D9%82%D9%82%20%D9%88%D9%85%D9%84%D8%A7%D8%AD%D9%82%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A5%D9%81%D8%B1%D8%A7%D8%BA%20%D9%81%D9%88%D8%B1%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B1%D8%AD%D8%A7%D8%A8%0A%D9%85%D9%84%D8%AD%D9%82%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%20%E2%80%94%20186%20%D9%85%C2%B2%20%E2%80%94%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%88%D8%B6%3A%201%2C140%2C000%20%D8%B1%D9%8A%D8%A7%D9%84" aria-label="اسأل عن هذه الوحدة"><svg><use href="#i-wa"></use></svg><span>اسأل</span></a></div><div class="unit"><div class="u-info"><b>ملحق أمامي</b><span>151 م² · 4 غرف · أمامي</span><span class="u-tags"><i>+ سطح خاص 64 م²</i></span><button type="button" class="u-plan" data-plan="7">📐 شوف المخطط</button></div><div class="u-price"><small>سعر استرشادي</small><b>990,000 ريال</b></div><a class="btn btn-wa u-wa" target="_blank" rel="noopener" data-unit="7" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%88%D8%AD%D8%AF%D8%A9%20%D9%81%D9%8A%3A%20%D8%B4%D9%82%D9%82%20%D9%88%D9%85%D9%84%D8%A7%D8%AD%D9%82%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A5%D9%81%D8%B1%D8%A7%D8%BA%20%D9%81%D9%88%D8%B1%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B1%D8%AD%D8%A7%D8%A8%0A%D9%85%D9%84%D8%AD%D9%82%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%20%E2%80%94%20151%20%D9%85%C2%B2%20%E2%80%94%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A3%D9%85%D8%A7%D9%85%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%88%D8%B6%3A%20990%2C000%20%D8%B1%D9%8A%D8%A7%D9%84" aria-label="اسأل عن هذه الوحدة"><svg><use href="#i-wa"></use></svg><span>اسأل</span></a></div><div class="unit"><div class="u-info"><b>ملحق داخلي</b><span>152 م² · 4 غرف · داخلي</span><span class="u-tags"><i>+ سطح خاص 63 م²</i></span><button type="button" class="u-plan" data-plan="8">📐 شوف المخطط</button></div><div class="u-price"><small>سعر استرشادي</small><b>950,000 ريال</b></div><a class="btn btn-wa u-wa" target="_blank" rel="noopener" data-unit="8" href="https://wa.me/966557399815?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%88%D8%AD%D8%AF%D8%A9%20%D9%81%D9%8A%3A%20%D8%B4%D9%82%D9%82%20%D9%88%D9%85%D9%84%D8%A7%D8%AD%D9%82%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%A5%D9%81%D8%B1%D8%A7%D8%BA%20%D9%81%D9%88%D8%B1%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B1%D8%AD%D8%A7%D8%A8%0A%D9%85%D9%84%D8%AD%D9%82%20%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%20%E2%80%94%20152%20%D9%85%C2%B2%20%E2%80%94%204%20%D8%BA%D8%B1%D9%81%20%E2%80%94%20%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%88%D8%B6%3A%20950%2C000%20%D8%B1%D9%8A%D8%A7%D9%84" aria-label="اسأل عن هذه الوحدة"><svg><use href="#i-wa"></use></svg><span>اسأل</span></a></div></div></div>
@@ -609,6 +643,8 @@ window.SITE = {
     </div>
   </div>
 </section>
+
+<section id="offers" hidden></section>
 
 <section id="projects">
   <div class="wrap">
@@ -791,6 +827,8 @@ window.SITE = {
     p.rooms = Rm.length ? range(Math.min.apply(0, Rm), Math.max.apply(0, Rm), " غرف") : "";
     p.offer = U.some(function (u) { return u.op; });
   });
+  var O = S.offer || {};
+  var offerOn = !!(O.title && (!O.until || Date.now() <= new Date(O.until + "T23:59:59+03:00").getTime()));   // بتوقيت السعودية
   var allUnits = S.projects.reduce(function (n, p) { return n + (p.models ? (p.avail || 0) : (p.units || []).length); }, 0);
   $("#stProjects").textContent = S.projects.length;
   $("#stUnits").textContent = allUnits ? "+" + allUnits : "—";
@@ -874,8 +912,8 @@ window.SITE = {
     var wide = list.length === 1;
     $("#grid").innerHTML = list.length ? list.map(function (p) {
       var n = (p.units || []).length;
-      var badge = n === 1 && !p.models ? "آخر وحدة" : (p.offer ? "عرض خاص" : p.status);
-      var hot = (n === 1 && !p.models) || p.offer || /آخر|محدود/.test(p.status);
+      var badge = n === 1 && !p.models ? "آخر وحدة" : (offerOn && p.id === O.project ? O.title : p.offer ? "عرض خاص" : p.status);
+      var hot = (n === 1 && !p.models) || p.offer || (offerOn && p.id === O.project) || /آخر|محدود/.test(p.status);
       return '<article class="card' + (wide ? ' wide' : '') + '">' +
         '<div class="card-img" data-open="' + p.id + '">' + imgHtml(p) +
           '<span class="badge' + (hot ? " hot" : "") + '">' + esc(badge) + '</span></div>' +
@@ -892,6 +930,34 @@ window.SITE = {
           '</div>' +
         '</div></article>';
     }).join("") : '<p class="empty">لا توجد مشاريع بهذا الفلتر حالياً</p>';
+  }
+
+  /* --- بنرات العروض --- */
+  function renderOffers() {
+    var p = byId(O.project);
+    if (!offerOn || !p) return;
+    var bar = $("#promoBar"), rows = [];
+    bar.innerHTML = "<b>" + esc(O.title) + "</b> على مشاريع مختارة <u>شوف العروض</u>";
+    bar.hidden = false;
+    bar.addEventListener("click", function () { track("ClickButton", { description: "شريط " + O.title }); });
+    (p.units || []).forEach(function (u) {              // أقل سعر لكل نوع (الشقق حسب عدد الغرف)
+      var k = u.t === "شقة" && u.r ? "شقق " + (u.r === 1 ? "غرفة" : u.r === 2 ? "غرفتين" : u.r + " غرف") : u.t;
+      var x = rows.filter(function (y) { return y.k === k; })[0];
+      if (!x) rows.push({ k: k, p: u.p }); else x.p = Math.min(x.p, u.p);
+    });
+    var deals = S.projects.filter(function (d) { return d.offer && d !== p; }).map(function (d) {
+      var u = d.units.filter(function (y) { return y.op; }).sort(function (a, b) { return a.p - b.p; })[0];
+      return '<a class="deal" href="/p/' + d.id + '/" data-open="' + d.id + '"><span>' + esc(d.district) + '</span><strong>' +
+        esc(u.t + (u.r ? " " + u.r + " غرف" : "") + " · " + u.a + " م²") + '</strong><s>' + num(u.op) + ' ريال</s><b>' + num(u.p) + ' ريال</b></a>';
+    }).join("");
+    $("#offers").innerHTML = '<div class="wrap"><div class="promo"><div class="promo-body">' +
+      '<span class="promo-tag">' + esc(O.title) + '</span><h2>' + esc(p.name) + '</h2>' +
+      '<ul class="promo-rows">' + rows.map(function (x) { return '<li><span>' + esc(x.k) + '</span><b>من ' + num(x.p) + ' ريال</b></li>'; }).join("") + '</ul>' +
+      '<div class="hero-ctas"><a class="btn btn-wa" target="_blank" rel="noopener" data-wa-project="' + p.id + '" href="' + waLink("السلام عليكم، أبي تفاصيل " + O.title + " على مشروع: " + p.name + " (" + p.city + ")") + '"><svg><use href="#i-wa"/></svg>اطلب تفاصيل العرض</a>' +
+      '<a class="btn btn-ghost" href="/p/' + p.id + '/" data-open="' + p.id + '">شوف كل الأسعار</a></div></div>' +
+      '<div class="promo-img" data-open="' + p.id + '">' + imgHtml(p) + '</div></div>' +
+      (deals ? '<div class="deals">' + deals + '</div>' : '') + '</div>';
+    $("#offers").hidden = false;
   }
 
   function byId(id) { return S.projects.filter(function (p) { return p.id === id; })[0]; }
@@ -950,6 +1016,8 @@ window.SITE = {
     $("#mHlTitle").textContent = p.hlTitle || "📍 الموقع";
     $("#mHlWrap").style.display = (p.highlights || []).length ? "" : "none";
     $("#mPrice").textContent = p.price;
+    $("#mPromo").hidden = !(offerOn && p.id === O.project);
+    $("#mPromo").textContent = O.title || "";
     $("#mPNote").style.display = p.min ? "" : "none";
     $("#mFeat").innerHTML = (p.features || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
     $("#mPay").textContent = p.payment || "";
@@ -1024,6 +1092,7 @@ window.SITE = {
   if ($("#cityFilters").style.display === "none" && $("#typeFilters").style.display === "none")
     $("#filterHint").textContent = "اطّلع على التفاصيل واطلب المخططات والأسعار مباشرة عبر واتساب";
   renderGrid();
+  renderOffers();
 
   /* --- صفحة مشروع مستقلة (p/<id>/) --- */
   if (S.focus && byId(S.focus)) {
