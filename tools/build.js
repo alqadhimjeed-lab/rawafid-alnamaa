@@ -77,7 +77,7 @@ function projectPage(home, p, site) {
   h = sub(h, /<!--ld-->[\s\S]*?<!--\/ld-->/, () => ld(projectGraph(p, site, url)));
   h = sub(h, /<link rel="preload" as="image"[^>]*>\n/, "");
   h = h.replace(/(["(])assets\//g, "$1../../assets/");
-  h = h.replace(/href="#" class="logo"/g, 'href="../../" class="logo"').replace(/href="#projects"/g, 'href="../../#projects"');
+  h = h.replace(/href="#" class="logo"/g, 'href="../../" class="logo"').replace(/href="#(projects|offers)"/g, 'href="../../#$1"');
   // عنوان H1 واحد: اسم المشروع بدل عنوان الواجهة
   h = sub(h, /<h1>([\s\S]*?)<\/h1>/, (_, t) => `<p>${t}</p>`);
   h = sub(h, /<h3 id="mName"><\/h3>/, '<h1 id="mName"></h1>');
