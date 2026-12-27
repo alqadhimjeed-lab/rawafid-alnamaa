@@ -877,6 +877,10 @@ window.SITE = {
   var qs = new URLSearchParams(location.search);
   var source = qs.get("ttclid") ? "إعلان تيك توك" : (qs.get("utm_source") || "");
   var campaign = qs.get("utm_campaign") || "";
+  try {                                  // المصدر يبقى مع الزائر طول زيارته، حتى لو تنقّل بين الصفحات
+    if (source) sessionStorage.setItem("src", JSON.stringify([source, campaign]));
+    else { var kept = JSON.parse(sessionStorage.getItem("src") || "[]"); source = kept[0] || ""; campaign = kept[1] || ""; }
+  } catch (e) {}
 
   /* --- رابط واتساب مع رسالة جاهزة --- */
   function waLink(msg) {
