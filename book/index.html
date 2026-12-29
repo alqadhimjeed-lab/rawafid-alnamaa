@@ -79,6 +79,7 @@
 </style>
 <script>
 !function (w, d, t) {
+  if(/[?&]n=/.test(w.location.search))return;   // رابط التأكيد فيه اسم العميل: لا نحمّل تيك توك
   w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
   ttq.load("DCGRK0RC77UFEI51KK4G");ttq.page();
 }(window, document, 'ttq');
@@ -260,7 +261,7 @@
       if(r&&r.taken){if(w)w.close();BOOKED.push(st.d+" "+st.t);st.t=null;render();$("#err").textContent="هذا الوقت انحجز قبل شوي 🙏 اختر وقت ثاني";return}
       track("Schedule",{content_id:p.id,content_type:"product",content_name:p.name});
       if(w)w.location.href=wa(msg);else window.open(wa(msg),"_blank");
-      history.replaceState(null,"",link.replace(BASE,""));
+      history.replaceState(null,"",link.replace(BASE,"").replace(/&n=[^&]*/,""));   // بدون اسم العميل في العنوان
       showDone();window.scrollTo(0,0);
     });
   };
