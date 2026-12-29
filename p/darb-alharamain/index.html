@@ -59,6 +59,47 @@ window.SITE = {
   // project: المشروع صاحب البنر الكبير. وتحته تظهر تلقائياً المشاريع اللي فيها op (سعر قبل الخصم)
   offer: { title: "عروض نهاية العام", until: "2026-12-31", project: "hamra" },
 
+  // صفحات البحث jeddah/<id>/ — يولّدها tools/build.js من الوحدات المطابقة (تتحدّث الأسعار والأعداد تلقائياً)
+  // match: type نوع الوحدة · rooms عدد الغرف · status حالة المشروع · pay كلمة في طريقة الدفع
+  // المتغيرات: {n} عدد الخيارات · {min} أقل سعر · {max} أعلى سعر · {areas} المساحات · {places} الأحياء
+  landings: [
+    { id: "roofs", nav: "روفات وبنتهاوس", title: "روفات وبنتهاوس للبيع في جدة", match: { type: "روف|بنتهاوس" },
+      about: "روفات وبنتهاوس للبيع في {places} بجدة. عندنا {n} بمساحات {areas}، والأسعار من {min} إلى {max} ريال. قارن المساحات والأسعار، وافتح صفحة المشروع لتفاصيل كل وحدة.",
+      faq: [
+        ["كم سعر الروف أو البنتهاوس في جدة؟", "في مشاريعنا الحالية تبدأ الأسعار من {min} ريال وتصل إلى {max} ريال، وتختلف حسب الحي والمساحة ومساحة السطح. الأسعار استرشادية، والسعر النهائي عند التواصل."],
+        ["هل مساحة السطح محسوبة ضمن مساحة الروف؟", "في روفات الحمراء والسلامة المساحة المكتوبة تشمل السطح. مثلاً روف السلامة شقة 170 م² مع سطح خاص 60 م². عند المقارنة اسأل دايماً عن مساحة الشقة ومساحة السطح كل وحدة لحالها."],
+        ["هل الروفات بإطلالة؟", "في مشروع الحمراء الإطلالات في الروفات فقط: روف 5 غرف على البحر، وروف 6 غرف على المدينة. الشقق والبنتهاوس في نفس المشروع بدون إطلالة."]
+      ] },
+    { id: "annexes", nav: "ملاحق بأسطح خاصة", title: "ملاحق للبيع في جدة مع سطح خاص", match: { type: "^ملحق" },
+      about: "ملاحق للبيع في جدة مع أسطح خاصة، في {places}. عندنا {n}، والأسعار من {min} إلى {max} ريال، ولكل ملحق مخطط تقدر تشوفه في صفحة المشروع.",
+      faq: [
+        ["كم سعر الملحق في جدة؟", "في مشاريعنا الحالية تبدأ أسعار الملاحق من {min} ريال وتصل إلى {max} ريال، حسب الحي والمساحة ومساحة السطح. الأسعار استرشادية، والسعر النهائي عند التواصل."],
+        ["كيف أقارن مساحات الملاحق؟", "انتبه لطريقة كتابة المساحة: في الرحاب والموسى فيو مساحة السطح مكتوبة لحالها وتنضاف على مساحة الملحق، وفي المنار ودرب الحرمين المساحة المكتوبة تشمل السطح."],
+        ["هل فيه ملاحق جاهزة للسكن؟", "نعم، ملاحق الرحاب والمنار في مشاريع جاهزة للسكن، وملاحق الرحاب إفراغها فوري."]
+      ] },
+    { id: "5-rooms", nav: "شقق 5 غرف", title: "شقق 5 غرف للبيع في جدة", match: { type: "^شقة", rooms: 5 },
+      about: "شقق 5 غرف للبيع في جدة للعوائل، في {places}. عندنا {n} بمساحات {areas}، والأسعار من {min} إلى {max} ريال.",
+      faq: [
+        ["كم سعر شقة 5 غرف في جدة؟", "في مشاريعنا الحالية تبدأ شقق 5 غرف من {min} ريال وتصل إلى {max} ريال، حسب الحي والمساحة. الأسعار استرشادية، والسعر النهائي عند التواصل."],
+        ["كم مساحة شقة 5 غرف؟", "المتاح عندنا بمساحات {areas}. الفرق غالباً في حجم الصالة والمجلس ووجود غرفة خادمة أو سائق، فشوف المخطط قبل ما تقرر."],
+        ["هل فيه شقق 5 غرف جاهزة للسكن؟", "نعم، في المنار والنزهة والنهضة وحدات 5 غرف جاهزة للسكن. تأكد من حالة كل مشروع في القائمة فوق."]
+      ] },
+    { id: "ready", nav: "جاهزة للسكن", title: "شقق وملاحق جاهزة للسكن للبيع في جدة", match: { status: "جاهز للسكن" },
+      about: "شقق وملاحق جاهزة للسكن في جدة، في {places}. عندنا {n} بمساحات {areas}، والأسعار من {min} إلى {max} ريال. تقدر تعاين الوحدة على الطبيعة قبل الشراء.",
+      faq: [
+        ["كم أسعار الشقق الجاهزة في جدة؟", "في مشاريعنا الجاهزة تبدأ الأسعار من {min} ريال وتصل إلى {max} ريال للملاحق الكبيرة. الأسعار استرشادية، والسعر النهائي عند التواصل."],
+        ["وش أفحص قبل شراء شقة جاهزة؟", "عاين الوحدة في النهار، وجرّب السباكة والكهرباء والتكييف، واسأل عن الضمانات ومدتها ورسوم اتحاد الملاك والموقف، وطابق المخطط مع الواقع."],
+        ["هل أقدر أعاين الوحدة؟", "نعم، احجز موعد معاينة من الموقع واختر المشروع واليوم والوقت، ونأكد معك عبر واتساب."]
+      ] },
+    { id: "installments", nav: "شقق بالدفعات", title: "شقق للبيع بنظام الدفعات في جدة", match: { pay: "دفعات" },
+      about: "شقق للبيع بنظام الدفعات في جدة، في {places}. المشاريع قيد الإنشاء والشراء كاش أو على 7 دفعات. عندنا {n} بمساحات {areas}، وأسعار الكاش تبدأ من {min} ريال.",
+      faq: [
+        ["كيف نظام الدفعات؟", "الشراء على 7 دفعات: 20% ثم 15% ثم 15% ثم 20% ثم 15% ثم 10% ثم 5%. اسأل عن موعد كل دفعة قبل الحجز."],
+        ["هل سعر الدفعات نفس سعر الكاش؟", "لا. الأسعار المعروضة للدفع كاش وتزيد حسب الطابق، وسعر التقسيط أعلى بحوالي 15%."],
+        ["هل الشقق جاهزة للسكن؟", "لا، مشاريع الدفعات عندنا حالياً قيد الإنشاء. إذا تبي تسكن قريب، شوف صفحة الشقق الجاهزة للسكن."]
+      ] }
+  ],
+
   // المشاريع — أضف/احذف/عدّل بحرية (الحقول الفاضية ما تظهر)
   // about: نبذة المشروع تظهر في صفحته — حدّثها إذا تغيّرت المساحات أو الوحدات
   // seoTitle: عنوان الصفحة في قوقل (اختياري — بدونه يُستخدم اسم المشروع)
@@ -681,6 +722,27 @@ window.SITE = {
   .modal-specs div{background:var(--bg);border-radius:10px;padding:10px}
   .modal-specs b{display:block;color:var(--brand)}
   .modal-specs span{font-size:.82rem;color:var(--muted)}
+  /* صفحات البحث jeddah/ */
+  .seek{padding:0 0 60px}
+  .seek h2{font-size:1.4rem;color:var(--brand);margin-bottom:14px}
+  .seek-g{display:flex;flex-wrap:wrap;gap:10px}
+  .seek-g a{border:1px solid var(--line);border-radius:12px;padding:10px 18px;min-height:46px;color:var(--brand);font-weight:600;background:#fff}
+  .seek-g a:hover{border-color:var(--brand)}
+  body.land .hero,body.land #projects,body.land #offers{display:none}
+  .ld{padding:26px 0 50px}
+  .ld h1{font-size:clamp(1.6rem,4vw,2.3rem);color:var(--brand);line-height:1.35;margin:6px 0 10px}
+  .ld .about{max-width:760px}
+  .ld .m-pnote{width:fit-content;margin:16px 0 22px}
+  .ld-p{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:18px}
+  .ld-p>a img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+  .ld-p h2{font-size:1.2rem;line-height:1.5}
+  .ld-p h2 a{color:var(--brand)}
+  .ld-p .card-actions{margin-top:12px}
+  .ld-hint{font-size:.88rem;color:#8a6a1f;margin-top:6px}
+  .ld-faq{max-width:760px;margin-top:34px}
+  .ld-faq h2{font-size:1.4rem;color:var(--brand);margin-bottom:8px}
+  .ld-faq h3{font-size:1.05rem;color:var(--brand);margin-top:16px}
+  @media(max-width:860px){.ld-p{grid-template-columns:1fr}.ld-p>a img{aspect-ratio:16/9}body.land{padding-bottom:74px}body.land .fab{display:none}body.land.has-cmp #tray{bottom:calc(66px + env(safe-area-inset-bottom));padding-bottom:10px}body.land.has-cmp{padding-bottom:140px}}
 </style>
 </head>
 <body class="focus">
@@ -778,6 +840,8 @@ window.SITE = {
     <div class="grid" id="grid"></div>
   </div>
 </section>
+
+<!--land--><section class="seek"><div class="wrap"><h2>تصفّح حسب طلبك</h2><div class="seek-g"><a href="/jeddah/roofs/">روفات وبنتهاوس</a><a href="/jeddah/annexes/">ملاحق بأسطح خاصة</a><a href="/jeddah/5-rooms/">شقق 5 غرف</a><a href="/jeddah/ready/">جاهزة للسكن</a><a href="/jeddah/installments/">شقق بالدفعات</a></div></div></section><!--/land-->
 
 <section id="services" class="services">
   <div class="wrap">
@@ -976,7 +1040,7 @@ window.SITE = {
   /* --- أزرار الواتساب العامة --- */
   $$("[data-wa]").forEach(function (el) {
     var fp = S.focus && byId(S.focus);   // في صفحة المشروع: الرسالة باسم المشروع
-    el.href = waLink(fp ? "السلام عليكم، أبي تفاصيل مشروع: " + fp.name + " (" + fp.city + ")" : "السلام عليكم، أدور عقار في جدة وأبي أعرف المتاح عندكم");
+    el.href = waLink(el.dataset.waMsg ? el.dataset.waMsg : fp ? "السلام عليكم، أبي تفاصيل مشروع: " + fp.name + " (" + fp.city + ")" : "السلام عليكم، أدور عقار في جدة وأبي أعرف المتاح عندكم");
     el.target = "_blank"; el.rel = "noopener";
     el.addEventListener("click", function () { var o = fp ? projectProps(fp) : {}; o.description = el.dataset.source || "واتساب"; track("Contact", o); });
   });

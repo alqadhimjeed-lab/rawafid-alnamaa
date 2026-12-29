@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://projects.rawafidalnamaa.com/</loc></url>
+  <url><loc>https://projects.rawafidalnamaa.com/jeddah/roofs/</loc></url>
+  <url><loc>https://projects.rawafidalnamaa.com/jeddah/annexes/</loc></url>
+  <url><loc>https://projects.rawafidalnamaa.com/jeddah/5-rooms/</loc></url>
+  <url><loc>https://projects.rawafidalnamaa.com/jeddah/ready/</loc></url>
+  <url><loc>https://projects.rawafidalnamaa.com/jeddah/installments/</loc></url>
   <url><loc>https://projects.rawafidalnamaa.com/p/rehab/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-rehab.jpg</image:loc></image:image></url>
   <url><loc>https://projects.rawafidalnamaa.com/p/hamra/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-hamra.jpg</image:loc></image:image></url>
   <url><loc>https://projects.rawafidalnamaa.com/p/shati/</loc><image:image><image:loc>https://projects.rawafidalnamaa.com/assets/p-shati.jpg</image:loc></image:image></url>
